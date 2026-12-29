@@ -233,11 +233,17 @@
     <!-- TAB 2 -->
     <section id="tab-analysis" class="tab-panel hidden space-y-6">
       <div class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1.5">분석 대상자 선택</label>
             <select id="analysisYouthSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500">
               <option value="">-- 대상자 선택 --</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">연도 필터</label>
+            <select id="analysisYearFilter" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500">
+              <option value="all">전체 연도</option>
             </select>
           </div>
           <div>
@@ -449,13 +455,18 @@
             <h2 class="text-base font-bold text-slate-900">연령 집단별 영역 평균 비교분석</h2>
             <p class="text-xs text-slate-500 mt-0.5">의정부시여자단기청소년쉼터 전체 입소 청소년의 사전(입소/연초) 대비 최근 사후검사 평균 변화를 집단별로 분석합니다.</p>
           </div>
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start">
-            <button data-group-filter="15_17" class="group-toggle-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-700 shadow-sm transition">
-              만 15 ~ 17세 (51문항)
-            </button>
-            <button data-group-filter="18_24" class="group-toggle-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
-              만 18 ~ 24세 (43문항)
-            </button>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <select id="groupYearFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:ring-2 focus:ring-indigo-500">
+              <option value="all">전체 연도</option>
+            </select>
+            <div class="inline-flex rounded-xl bg-slate-100 p-1">
+              <button data-group-filter="15_17" class="group-toggle-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-700 shadow-sm transition">
+                만 15 ~ 17세 (51문항)
+              </button>
+              <button data-group-filter="18_24" class="group-toggle-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                만 18 ~ 24세 (43문항)
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1338,68 +1349,154 @@
       return null;
     }
 
+    // 검사일/입소일/수정일에서 연도(YYYY) 추출
+    function extractYearFromDate(dateStr, fallbackTs) {
+      if (typeof dateStr === "string") {
+        const match = dateStr.match(/\b(20\d{2})\b/);
+        if (match) return match[1];
+      }
+      if (fallbackTs) {
+        const y = new Date(fallbackTs).getFullYear();
+        if (!Number.isNaN(y) && y >= 2000 && y <= 2100) return String(y);
+      }
+      return null;
+    }
+
+    // 전체 데이터 기준 연도 목록 수집 (최신순)
+    function collectAvailableYears(records = youthRecords) {
+      const years = new Set();
+      const currentYear = String(new Date().getFullYear());
+      records.forEach((y) => {
+        const entryYear = extractYearFromDate(y.entryDate, y.createdAt || y.updatedAt);
+        if (entryYear) years.add(entryYear);
+        if (y.assessments && typeof y.assessments === "object") {
+          Object.values(y.assessments).forEach((roundObj) => {
+            const rYear = extractYearFromDate(roundObj?.date, roundObj?.savedAt);
+            if (rYear) years.add(rYear);
+          });
+        }
+      });
+      // 데이터가 없거나 연도 추출이 비어 있을 때도 현재 연도를 기본 선택지로 노출해 필터가 사라지지 않도록 함
+      if (years.size === 0) years.add(currentYear);
+      return Array.from(years).sort((a, b) => Number(b) - Number(a));
+    }
+
+    function populateYearFilterSelect(selectId, years, preferredValue = "all") {
+      const select = document.getElementById(selectId);
+      if (!select) return;
+      const list = Array.isArray(years) && years.length > 0 ? years : [String(new Date().getFullYear())];
+      const prev = select.value || preferredValue || "all";
+      select.innerHTML = `<option value="all">전체 연도</option>`;
+      list.forEach((yr) => {
+        const opt = document.createElement("option");
+        opt.value = yr;
+        opt.textContent = `${yr}년`;
+        select.appendChild(opt);
+      });
+      select.value = prev === "all" || list.includes(prev) ? prev : "all";
+    }
+
+    // 특정 연도에 해당하는 회차만 남긴 분석용 대상자 객체 생성
+    function filterYouthByYear(youth, yearFilter) {
+      if (!youth || !yearFilter || yearFilter === "all") return youth;
+      const filteredAssessments = {};
+      if (youth.assessments && typeof youth.assessments === "object") {
+        Object.entries(youth.assessments).forEach(([roundKey, roundObj]) => {
+          const rYear = extractYearFromDate(roundObj?.date, roundObj?.savedAt);
+          if (rYear === yearFilter) filteredAssessments[roundKey] = roundObj;
+        });
+      }
+      return { ...youth, assessments: filteredAssessments };
+    }
+
     function onRecordsUpdated(options = {}) {
       document.getElementById("repoCountBadge").textContent = youthRecords.length;
       populateYouthSelect("inputYouthSelect", selectedYouthId);
       populateYouthSelect("analysisYouthSelect", document.getElementById("analysisYouthSelect").value || selectedYouthId);
 
-      if (selectedYouthId && !youthRecords.some((y) => y.id === selectedYouthId)) {
-        selectedYouthId = "";
-        draftScores = {};
-        loadYouthRoundIntoForm();
-      } else if (options.reloadForm && selectedYouthId) {
+      const years = collectAvailableYears(youthRecords);
+      const selectedAnalysisYouth = youthRecords.find((y) => y.id === (document.getElementById("analysisYouthSelect").value || selectedYouthId));
+      const analysisYears = selectedAnalysisYouth ? collectAvailableYears([selectedAnalysisYouth]) : years;
+      populateYearFilterSelect("analysisYearFilter", analysisYears.length ? analysisYears : years, document.getElementById("analysisYearFilter")?.value || "all");
+      populateYearFilterSelect("groupYearFilter", years, document.getElementById("groupYearFilter")?.value || "all");
+
+      if (options.reloadForm || !selectedYouthId) {
         loadYouthRoundIntoForm();
       } else {
         renderInputTabHeader();
       }
-
-      renderRepositoryTable();
-      if (activeTab === "analysis") renderAnalysisReport({ preserveOpinionIfDirty: Boolean(options.fromSnapshot) });
-      else if (activeTab === "group") renderGroupComparison();
+      if (activeTab === "analysis") {
+        renderAnalysisReport({ preserveOpinionIfDirty: Boolean(options.fromSnapshot) });
+      }
+      if (activeTab === "group") {
+        renderGroupComparison();
+      }
+      if (activeTab === "repository") {
+        renderRepositoryTable();
+      }
     }
 
-    function populateYouthSelect(selectId, currentVal) {
+    function populateYouthSelect(selectId, preferredId = "") {
       const select = document.getElementById(selectId);
-      select.innerHTML = selectId === "inputYouthSelect"
-        ? `<option value="">✨ 새 대상자 바로 입력 (등록 ${youthRecords.length}명)</option>`
-        : `<option value="">-- 대상자를 선택하세요 (${youthRecords.length}명) --</option>`;
+      if (!select) return;
+      const isInputSelect = selectId === "inputYouthSelect";
+      const firstOption = isInputSelect
+        ? `<option value="">✨ 새 대상자 바로 입력</option>`
+        : `<option value="">-- 대상자 선택 --</option>`;
+      select.innerHTML = firstOption;
       youthRecords.forEach((y) => {
         const opt = document.createElement("option");
         opt.value = y.id;
-        opt.textContent = `[${SCALES[y.group]?.shortTitle || y.group}] ${y.name} (입소: ${y.entryDate || "미기재"})`;
+        opt.textContent = `[${SCALES[y.group]?.shortTitle || y.group}] ${y.name}`;
         select.appendChild(opt);
       });
-      select.value = currentVal && youthRecords.some((y) => y.id === currentVal) ? currentVal : "";
+      if (preferredId && youthRecords.some((y) => y.id === preferredId)) {
+        select.value = preferredId;
+      } else if (!isInputSelect && youthRecords.length > 0) {
+        select.value = youthRecords[0].id;
+      } else {
+        select.value = "";
+      }
     }
 
     function loadYouthRoundIntoForm() {
       const youth = youthRecords.find((y) => y.id === selectedYouthId);
+      const quickFields = document.getElementById("quickNewYouthFields");
+      const deleteBtn = document.getElementById("btnDeleteCurrentYouth");
+
       if (!youth) {
-        document.getElementById("quickNewYouthFields").classList.remove("hidden");
+        selectedYouthId = "";
+        document.getElementById("inputYouthSelect").value = "";
+        quickFields.classList.remove("hidden");
+        deleteBtn.classList.add("hidden");
         document.getElementById("selectedYouthBanner").classList.add("hidden");
-        document.getElementById("btnDeleteCurrentYouth").classList.add("hidden");
-        document.getElementById("quickYouthGroup").value = quickGroup;
-        if (!document.getElementById("quickEntryDate").value) document.getElementById("quickEntryDate").value = getTodayStr();
+        quickGroup = document.getElementById("quickYouthGroup").value || "15_17";
         renderScaleDomains(quickGroup);
         return;
       }
-      document.getElementById("quickNewYouthFields").classList.add("hidden");
-      document.getElementById("selectedYouthBanner").classList.remove("hidden");
-      document.getElementById("btnDeleteCurrentYouth").classList.remove("hidden");
-      const roundData = youth.assessments?.[selectedRound] || {};
-      draftScores = { ...(roundData.scores || {}) };
-      document.getElementById("inputAssessDate").value = roundData.date || getTodayStr();
+
+      quickFields.classList.add("hidden");
+      deleteBtn.classList.remove("hidden");
+      const roundData = youth.assessments?.[selectedRound] || null;
+      document.getElementById("inputAssessDate").value = roundData?.date || getTodayStr();
+      draftScores = roundData?.scores ? { ...roundData.scores } : {};
       renderInputTabHeader();
       renderScaleDomains(youth.group);
     }
 
     function renderInputTabHeader() {
       const youth = youthRecords.find((y) => y.id === selectedYouthId);
-      if (!youth) return;
+      const banner = document.getElementById("selectedYouthBanner");
+      if (!youth) {
+        banner.classList.add("hidden");
+        return;
+      }
       const scale = SCALES[youth.group];
+      banner.classList.remove("hidden");
       document.getElementById("bannerGroupBadge").textContent = scale.shortTitle;
       document.getElementById("bannerYouthName").textContent = youth.name;
-      document.getElementById("bannerYouthMeta").textContent = `입소일: ${youth.entryDate || "미기재"} | 담당: ${youth.teacherName || "미기재"} | ${SHELTER_NAME}`;
+      document.getElementById("bannerYouthMeta").textContent = `입소일: ${youth.entryDate || "-"} | 담당: ${youth.teacherName || "-"}`;
+
       const roundsDiv = document.getElementById("bannerRoundsStatus");
       roundsDiv.innerHTML = "";
       ROUNDS.forEach((r) => {
@@ -1602,12 +1699,19 @@
 
     function renderAnalysisReport(options = {}) {
       const youthId = document.getElementById("analysisYouthSelect").value;
-      const youth = youthRecords.find((y) => y.id === youthId);
-      if (!youth) {
+      const rawYouth = youthRecords.find((y) => y.id === youthId);
+      if (!rawYouth) {
         document.getElementById("analysisEmptyState").classList.remove("hidden");
         document.getElementById("analysisReportArea").classList.add("hidden");
         return;
       }
+
+      const youthYears = collectAvailableYears([rawYouth]);
+      const prevYearFilter = document.getElementById("analysisYearFilter").value || "all";
+      populateYearFilterSelect("analysisYearFilter", youthYears, prevYearFilter);
+      const yearFilter = document.getElementById("analysisYearFilter").value || "all";
+      const youth = filterYouthByYear(rawYouth, yearFilter);
+
       document.getElementById("analysisEmptyState").classList.add("hidden");
       document.getElementById("analysisReportArea").classList.remove("hidden");
 
@@ -1619,13 +1723,14 @@
       const baseStats = baseObj ? calculateRoundStats(youth.group, baseObj.scores) : null;
       const compStats = compObj ? calculateRoundStats(youth.group, compObj.scores) : null;
 
+      const yearLabel = yearFilter === "all" ? "전체 연도" : `${yearFilter}년`;
       document.getElementById("printGeneratedDate").textContent = `출력일: ${getTodayStr()}`;
-      document.getElementById("printScaleTitle").textContent = `척도구분: ${scale.title}`;
+      document.getElementById("printScaleTitle").textContent = `척도구분: ${scale.title} (${yearLabel})`;
       document.getElementById("repGroupBadge").textContent = scale.shortTitle;
       document.getElementById("repYouthName").textContent = youth.name;
       document.getElementById("repEntryDate").textContent = `입소일: ${youth.entryDate || "미기재"}`;
       document.getElementById("repTeacher").textContent = `담당자: ${youth.teacherName || "미기재"}`;
-      document.getElementById("repCompareLabel").textContent = `비교: ${getRoundLabel(baseKey)} vs ${getRoundLabel(compKey)}`;
+      document.getElementById("repCompareLabel").textContent = `기준: ${yearLabel} · 비교: ${getRoundLabel(baseKey)} vs ${getRoundLabel(compKey)}`;
       document.getElementById("printSignerName").textContent = document.getElementById("globalTeacherName").value.trim() || youth.teacherName || "담당 선생님";
 
       document.getElementById("kpiBaseTitle").textContent = `${getRoundLabel(baseKey)} 평균`;
@@ -1794,7 +1899,12 @@
 
     function renderGroupComparison() {
       const scale = SCALES[activeGroupFilter];
-      const members = youthRecords.filter((y) => y.group === activeGroupFilter);
+      const yearFilter = document.getElementById("groupYearFilter")?.value || "all";
+      const members = youthRecords
+        .filter((y) => y.group === activeGroupFilter)
+        .map((y) => filterYouthByYear(y, yearFilter))
+        .filter((y) => yearFilter === "all" || Object.keys(y.assessments || {}).length > 0);
+
       let preCompleted = 0, postCompleted = 0, overallPreSum = 0, overallPostSum = 0;
       const preDomainSums = scale.domains.map(() => ({ sum: 0, count: 0 }));
       const postDomainSums = scale.domains.map(() => ({ sum: 0, count: 0 }));
@@ -1905,6 +2015,9 @@
           ? "tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-indigo-600 text-indigo-700 bg-indigo-50/50 transition flex items-center gap-1.5"
           : "tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition flex items-center gap-1.5";
       });
+      const years = collectAvailableYears(youthRecords);
+      populateYearFilterSelect("analysisYearFilter", years, document.getElementById("analysisYearFilter")?.value || "all");
+      populateYearFilterSelect("groupYearFilter", years, document.getElementById("groupYearFilter")?.value || "all");
       if (tabName === "analysis") renderAnalysisReport();
       if (tabName === "group") renderGroupComparison();
       if (tabName === "repository") renderRepositoryTable();
@@ -1995,14 +2108,20 @@
       });
       document.getElementById("inputRoundSelect").addEventListener("change", (e) => {
         selectedRound = e.target.value;
-        if (selectedYouthId) loadYouthRoundIntoForm();
+        loadYouthRoundIntoForm();
       });
-
       document.getElementById("btnSaveAssessment").addEventListener("click", () => saveCurrentAssessment(false));
       document.getElementById("btnSaveAssessmentBottom").addEventListener("click", () => saveCurrentAssessment(false));
       document.getElementById("btnGoToAnalysis").addEventListener("click", () => saveCurrentAssessment(true));
 
-      document.getElementById("analysisYouthSelect").addEventListener("change", () => { opinionDirty = false; lastLoadedOpinionYouthId = ""; renderAnalysisReport(); });
+      document.getElementById("analysisYouthSelect").addEventListener("change", () => {
+        opinionDirty = false;
+        lastLoadedOpinionYouthId = "";
+        const selected = youthRecords.find((y) => y.id === document.getElementById("analysisYouthSelect").value);
+        populateYearFilterSelect("analysisYearFilter", selected ? collectAvailableYears([selected]) : collectAvailableYears(youthRecords), "all");
+        renderAnalysisReport();
+      });
+      document.getElementById("analysisYearFilter").addEventListener("change", () => renderAnalysisReport({ preserveOpinionIfDirty: true }));
       document.getElementById("analysisBaseRound").addEventListener("change", () => renderAnalysisReport({ preserveOpinionIfDirty: true }));
       document.getElementById("analysisCompareRound").addEventListener("change", () => renderAnalysisReport({ preserveOpinionIfDirty: true }));
       document.getElementById("btnAutoGenerateOpinion").addEventListener("click", generateAutoOpinionText);
@@ -2110,7 +2229,7 @@
       });
 
       document.getElementById("btnToggleItemTable").addEventListener("click", () => document.getElementById("itemBreakdownWrapper").classList.toggle("hidden"));
-
+      document.getElementById("groupYearFilter").addEventListener("change", renderGroupComparison);
       document.querySelectorAll(".group-toggle-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeGroupFilter = btn.dataset.groupFilter;
@@ -2167,6 +2286,9 @@
       try { const wsParam = new URLSearchParams(window.location.search).get("ws"); if (wsParam) workspaceCode = normalizeWorkspaceCode(wsParam); } catch (_) {}
       document.getElementById("inputAssessDate").value = getTodayStr();
       document.getElementById("quickEntryDate").value = getTodayStr();
+      const initialYears = collectAvailableYears([]);
+      populateYearFilterSelect("analysisYearFilter", initialYears, "all");
+      populateYearFilterSelect("groupYearFilter", initialYears, "all");
       bindEvents();
       loadYouthRoundIntoForm();
       initSyncEngine();
