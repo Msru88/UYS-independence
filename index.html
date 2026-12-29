@@ -117,7 +117,7 @@
   </header>
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
-    <!-- TAB 1 -->
+    <!-- TAB 1: 척도 입력 -->
     <section id="tab-input" class="tab-panel no-print space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
@@ -155,7 +155,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">검사 실시일</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">검사 실시일 (연도별 분석 기준)</label>
             <input id="inputAssessDate" type="date" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
           </div>
           <div class="bg-slate-50 rounded-xl border border-slate-200 px-3.5 py-2 flex flex-col justify-center">
@@ -230,7 +230,7 @@
       </div>
     </section>
 
-    <!-- TAB 2 -->
+    <!-- TAB 2: 개별 비교분석 -->
     <section id="tab-analysis" class="tab-panel hidden space-y-6">
       <div class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
@@ -241,7 +241,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">연도 필터</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">검사 실시 연도</label>
             <select id="analysisYearFilter" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500">
               <option value="all">전체 연도</option>
             </select>
@@ -277,7 +277,7 @@
             <input id="chkIncludeItemsInPrint" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" />
             <span class="font-medium text-slate-700">인쇄/PDF 저장 시 문항별 전체 점수표 포함</span>
           </label>
-          <span>※ 인쇄 창에서 대상을 <strong>'PDF로 저장'</strong>으로 선택하면 보고서 파일로 저장됩니다.</span>
+          <span>※ 연도 필터는 <strong>검사 실시일</strong> 기준입니다. 인쇄 창에서 <strong>'PDF로 저장'</strong>을 선택하세요.</span>
         </div>
       </div>
 
@@ -447,16 +447,16 @@
       </div>
     </section>
 
-    <!-- TAB 3 -->
+    <!-- TAB 3: 집단별 비교분석 -->
     <section id="tab-group" class="tab-panel hidden no-print space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <h2 class="text-base font-bold text-slate-900">연령 집단별 영역 평균 비교분석</h2>
-            <p class="text-xs text-slate-500 mt-0.5">의정부시여자단기청소년쉼터 전체 입소 청소년의 사전(입소/연초) 대비 최근 사후검사 평균 변화를 집단별로 분석합니다.</p>
+            <p class="text-xs text-slate-500 mt-0.5">의정부시여자단기청소년쉼터 전체 입소 청소년의 검사 실시 연도 기준 사전·사후 평균 변화를 집단별로 분석합니다.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-            <select id="groupYearFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:ring-2 focus:ring-indigo-500">
+            <select id="groupYearFilter" aria-label="검사 실시 연도" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:ring-2 focus:ring-indigo-500">
               <option value="all">전체 연도</option>
             </select>
             <div class="inline-flex rounded-xl bg-slate-100 p-1">
@@ -511,7 +511,7 @@
       </div>
     </section>
 
-    <!-- TAB 4 -->
+    <!-- TAB 4: 공유 자료실 -->
     <section id="tab-repository" class="tab-panel hidden no-print space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
@@ -704,7 +704,7 @@
             <span id="customDbStatusBadge" class="px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 font-semibold">내장됨</span>
           </div>
           <p class="text-[11px] text-emerald-900/90 leading-relaxed">
-            이 파일에는 Firebase 설정이 기본 내장되어 있어 GitHub Pages로 배포하면 새로고침·다른 기기 접속 시에도 자동으로 연결됩니다. 필요 시 아래에서 덮어쓰기 테스트가 가능합니다.
+            이 파일에는 Firebase 설정이 기본 내장되어 있어 GitHub Pages로 배포하면 새로고침·다른 기기 접속 시에도 자동으로 연결됩니다.
           </p>
           <textarea id="customFirebaseConfigInput" rows="3"
             class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-[11px] font-mono text-slate-800 focus:ring-2 focus:ring-emerald-500"></textarea>
@@ -733,7 +733,6 @@
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // ★ 완전 자동화용 기본 내장 Firebase 설정 (오타 수정된 apiKey 반영)
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyDdGYoy6-RwInfftMzS0ACW53OHdL4CL3U",
       authDomain: "uijeongbu-shelter-app.firebaseapp.com",
@@ -1004,7 +1003,6 @@
     let opinionDirty = false;
     let lastLoadedOpinionYouthId = "";
     let lastKnownRemoteOpinion = "";
-    let lastNotifiedOpinionUpdateKey = "";
     let radarChart = null;
     let barChart = null;
     let trendChart = null;
@@ -1187,7 +1185,7 @@
                 stateLabel: "권한 제한 (permission-denied)",
                 authLabel: currentUser ? "인증 완료" : "미인증",
                 lastSyncAt: syncDiag.lastSyncAt,
-                detailMessage: "Firebase 콘솔에서 익명 로그인 및 Firestore 규칙(allow read, write: if request.auth != null)을 확인해 주세요."
+                detailMessage: "Firebase 콘솔에서 익명 로그인 및 Firestore 규칙을 확인해 주세요."
               };
               updateSyncBadge("offline", "권한 제한 · 임시 저장 모드");
               applyWorkspaceFilterAndRender();
@@ -1349,34 +1347,25 @@
       return null;
     }
 
-    // 검사일/입소일/수정일에서 연도(YYYY) 추출
-    function extractYearFromDate(dateStr, fallbackTs) {
-      if (typeof dateStr === "string") {
-        const match = dateStr.match(/\b(20\d{2})\b/);
-        if (match) return match[1];
-      }
-      if (fallbackTs) {
-        const y = new Date(fallbackTs).getFullYear();
-        if (!Number.isNaN(y) && y >= 2000 && y <= 2100) return String(y);
-      }
-      return null;
+    // 검사 실시일(YYYY-MM-DD)에서 검사 실시 연도(YYYY)만 추출
+    function extractYearFromDate(dateStr) {
+      if (typeof dateStr !== "string") return null;
+      const match = dateStr.match(/\b(20\d{2})\b/);
+      return match ? match[1] : null;
     }
 
-    // 전체 데이터 기준 연도 목록 수집 (최신순)
+    // 검사 실시 연도 목록 수집 (최신순)
     function collectAvailableYears(records = youthRecords) {
       const years = new Set();
       const currentYear = String(new Date().getFullYear());
       records.forEach((y) => {
-        const entryYear = extractYearFromDate(y.entryDate, y.createdAt || y.updatedAt);
-        if (entryYear) years.add(entryYear);
         if (y.assessments && typeof y.assessments === "object") {
           Object.values(y.assessments).forEach((roundObj) => {
-            const rYear = extractYearFromDate(roundObj?.date, roundObj?.savedAt);
+            const rYear = extractYearFromDate(roundObj?.date);
             if (rYear) years.add(rYear);
           });
         }
       });
-      // 데이터가 없거나 연도 추출이 비어 있을 때도 현재 연도를 기본 선택지로 노출해 필터가 사라지지 않도록 함
       if (years.size === 0) years.add(currentYear);
       return Array.from(years).sort((a, b) => Number(b) - Number(a));
     }
@@ -1396,13 +1385,13 @@
       select.value = prev === "all" || list.includes(prev) ? prev : "all";
     }
 
-    // 특정 연도에 해당하는 회차만 남긴 분석용 대상자 객체 생성
+    // 선택한 검사 실시 연도에 해당하는 회차만 남긴 분석용 대상자 객체 생성
     function filterYouthByYear(youth, yearFilter) {
       if (!youth || !yearFilter || yearFilter === "all") return youth;
       const filteredAssessments = {};
       if (youth.assessments && typeof youth.assessments === "object") {
         Object.entries(youth.assessments).forEach(([roundKey, roundObj]) => {
-          const rYear = extractYearFromDate(roundObj?.date, roundObj?.savedAt);
+          const rYear = extractYearFromDate(roundObj?.date);
           if (rYear === yearFilter) filteredAssessments[roundKey] = roundObj;
         });
       }
@@ -1730,7 +1719,7 @@
       document.getElementById("repYouthName").textContent = youth.name;
       document.getElementById("repEntryDate").textContent = `입소일: ${youth.entryDate || "미기재"}`;
       document.getElementById("repTeacher").textContent = `담당자: ${youth.teacherName || "미기재"}`;
-      document.getElementById("repCompareLabel").textContent = `기준: ${yearLabel} · 비교: ${getRoundLabel(baseKey)} vs ${getRoundLabel(compKey)}`;
+      document.getElementById("repCompareLabel").textContent = `실시연도: ${yearLabel} · 비교: ${getRoundLabel(baseKey)} vs ${getRoundLabel(compKey)}`;
       document.getElementById("printSignerName").textContent = document.getElementById("globalTeacherName").value.trim() || youth.teacherName || "담당 선생님";
 
       document.getElementById("kpiBaseTitle").textContent = `${getRoundLabel(baseKey)} 평균`;
@@ -2156,7 +2145,7 @@
           badge.className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
           hint.textContent = "이 링크를 복사해 선생님들께 보내면 같은 Workspace 방으로 바로 접속됩니다.";
         } else {
-          input.value = `https://msru88.github.io/UYS/?ws=${encodeURIComponent(ws)}`;
+          input.value = `https://msru88.github.io/UYS-independence/?ws=${encodeURIComponent(ws)}`;
           badge.textContent = "GitHub Pages 링크";
           badge.className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800";
           hint.textContent = "GitHub Pages에 index.html을 올린 뒤 이 주소를 공유하세요.";
