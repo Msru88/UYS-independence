@@ -19,7 +19,6 @@
       background-color: #f8fafc;
       color: #0f172a;
     }
-
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
@@ -32,12 +31,6 @@
       border-color: #4f46e5;
       box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
       transform: scale(1.04);
-    }
-    .quick-score-input:focus {
-      outline: none;
-      border-color: #4f46e5;
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
-      background-color: #eef2ff;
     }
 
     @media print {
@@ -89,14 +82,12 @@
         </div>
         <button id="btnOpenShareModal" type="button"
           class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-          </svg>
           선생님 링크 공유
         </button>
       </div>
     </div>
 
+    <!-- 네비게이션 탭 -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 overflow-x-auto">
       <nav class="flex space-x-1 sm:space-x-2 border-t border-slate-100 pt-1" aria-label="Tabs">
         <button data-tab="input" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-indigo-600 text-indigo-700 bg-indigo-50/50 transition">
@@ -126,12 +117,10 @@
             <p class="text-xs text-slate-500 mt-0.5">새 대상자 성명을 입력하고 아래 척도지에 바로 점수를 입력하거나, 기존 대상자를 불러와 3개월 주기 사후검사를 이어서 기록하세요.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btnNewYouth" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-sm font-semibold transition flex items-center gap-1.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
-              새 대상자 입력 초기화
+            <button id="btnNewYouth" type="button" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-sm font-semibold transition">
+              + 새 대상자 입력 초기화
             </button>
-            <button id="btnDeleteCurrentYouth" class="hidden px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-semibold transition flex items-center gap-1.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+            <button id="btnDeleteCurrentYouth" type="button" class="hidden px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-semibold transition">
               대상자 삭제
             </button>
           </div>
@@ -140,13 +129,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1.5">기존 대상자 불러오기 / 신규 입력</label>
-            <select id="inputYouthSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+            <select id="inputYouthSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800">
               <option value="">✨ 새 대상자 바로 입력</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1.5">검사 구분 (3개월 주기)</label>
-            <select id="inputRoundSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+            <select id="inputRoundSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800">
               <option value="pre">사전검사 (입소 / 연초)</option>
               <option value="post1">사후 1차 (3개월)</option>
               <option value="post2">사후 2차 (6개월)</option>
@@ -155,8 +144,8 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">검사 실시일 (연도별 분석 기준)</label>
-            <input id="inputAssessDate" type="date" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">검사 실시일</label>
+            <input id="inputAssessDate" type="date" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800" />
           </div>
           <div class="bg-slate-50 rounded-xl border border-slate-200 px-3.5 py-2 flex flex-col justify-center">
             <div class="flex items-center justify-between text-xs text-slate-500">
@@ -173,565 +162,194 @@
           <div>
             <label class="block text-xs font-bold text-indigo-900 mb-1">새 대상자 성명 (또는 가명) <span class="text-rose-500">*</span></label>
             <input id="quickYouthName" type="text" placeholder="예: 김OO (입력 후 아래 점수 바로 작성)"
-              class="w-full rounded-xl border border-indigo-200 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+              class="w-full rounded-xl border border-indigo-200 bg-white px-3 py-2 text-sm font-semibold text-slate-800" />
           </div>
           <div>
             <label class="block text-xs font-bold text-indigo-900 mb-1">연령 집단 (척도지 바로 전환) <span class="text-rose-500">*</span></label>
-            <select id="quickYouthGroup" class="w-full rounded-xl border border-indigo-200 bg-white px-3 py-2 text-sm font-semibold text-indigo-800 focus:ring-2 focus:ring-indigo-500">
+            <select id="quickYouthGroup" class="w-full rounded-xl border border-indigo-200 bg-white px-3 py-2 text-sm font-semibold text-indigo-800">
               <option value="15_17">만 15 ~ 17세 (51문항 표준화 프로그램)</option>
               <option value="18_24">만 18 ~ 24세 (43문항 자립준비도 척도)</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-bold text-indigo-900 mb-1">입소일</label>
-            <input id="quickEntryDate" type="date"
-              class="w-full rounded-xl border border-indigo-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500" />
+            <input id="quickEntryDate" type="date" class="w-full rounded-xl border border-indigo-200 bg-white px-3 py-2 text-sm font-medium text-slate-800" />
           </div>
         </div>
 
         <div id="selectedYouthBanner" class="hidden mt-4 p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex flex-wrap items-center justify-between gap-3 text-sm">
           <div class="flex flex-wrap items-center gap-3">
             <span id="bannerGroupBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">만 15 ~ 17세</span>
-            <span class="font-bold text-slate-900" id="bannerYouthName">홍길동</span>
+            <span class="font-bold text-slate-900" id="bannerYouthName">대상자</span>
             <span class="text-slate-600 text-xs" id="bannerYouthMeta">입소일: - | 담당: -</span>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap" id="bannerRoundsStatus"></div>
         </div>
       </div>
 
-      <div id="scaleFormContainer" class="space-y-5">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sticky top-[106px] z-20">
-          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-            <span class="font-bold text-slate-800">응답 기준:</span>
-            <span class="px-2 py-1 rounded-lg bg-slate-100">1: 전혀 그렇지 않다</span>
-            <span class="px-2 py-1 rounded-lg bg-slate-100">2: 그렇지 않다</span>
-            <span class="px-2 py-1 rounded-lg bg-slate-100">3: 그렇다</span>
-            <span class="px-2 py-1 rounded-lg bg-slate-100">4: 매우 그렇다</span>
-            <span class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-semibold">💡 버튼 클릭 또는 우측 숫자칸(1~4) 연속 타이핑 가능</span>
+      <!-- 1~4점 응답 기준표 + 저장 버튼 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sticky top-[106px] z-20">
+        <div class="w-full space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-800">응답 척도 기준 (1~4점)</span>
+            <span class="text-[11px] font-medium text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">만 15~17세 심리정서 영역은 역채점(5-점수) 적용</span>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="btnSaveAssessment" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-              저장 및 실시간 동기화
-            </button>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="rounded-xl bg-gradient-to-b from-amber-50/70 to-white border border-slate-200 px-2.5 py-2">
+              <div class="text-[11px] font-bold text-indigo-600">1점</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5">전혀 그렇지 않다</div>
+            </div>
+            <div class="rounded-xl bg-gradient-to-b from-amber-50/70 to-white border border-slate-200 px-2.5 py-2">
+              <div class="text-[11px] font-bold text-indigo-600">2점</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5">그렇지 않다</div>
+            </div>
+            <div class="rounded-xl bg-gradient-to-b from-amber-50/70 to-white border border-slate-200 px-2.5 py-2">
+              <div class="text-[11px] font-bold text-indigo-600">3점</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5">그렇다</div>
+            </div>
+            <div class="rounded-xl bg-gradient-to-b from-amber-50/70 to-white border border-slate-200 px-2.5 py-2">
+              <div class="text-[11px] font-bold text-indigo-600">4점</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5">매우 그렇다</div>
+            </div>
           </div>
         </div>
-
-        <div id="scaleDomainsWrapper" class="space-y-5"></div>
-
-        <div class="flex justify-end gap-3 pt-2 pb-6">
-          <button id="btnGoToAnalysis" class="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
-            저장 후 비교분석 보기 →
-          </button>
-          <button id="btnSaveAssessmentBottom" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md transition">
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnSaveAssessment" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition whitespace-nowrap">
             저장 및 실시간 동기화
           </button>
         </div>
       </div>
+
+      <div id="scaleDomainsWrapper" class="space-y-4"></div>
     </section>
 
     <!-- TAB 2: 개별 비교분석 -->
     <section id="tab-analysis" class="tab-panel hidden space-y-6">
-      <div class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+      <div class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">분석 대상자 선택</label>
-            <select id="analysisYouthSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500">
-              <option value="">-- 대상자 선택 --</option>
-            </select>
+            <h2 class="text-base font-bold text-slate-900">개별 비교분석 · 보고서 인쇄/PDF</h2>
+            <p class="text-xs text-slate-500">연도 필터는 검사 실시일(date) 기준으로 적용됩니다.</p>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">검사 실시 연도</label>
-            <select id="analysisYearFilter" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500">
-              <option value="all">전체 연도</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">기준 검사 (사전)</label>
-            <select id="analysisBaseRound" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500">
-              <option value="pre">사전검사 (입소/연초)</option>
-              <option value="post1">사후 1차 (3개월)</option>
-              <option value="post2">사후 2차 (6개월)</option>
-              <option value="post3">사후 3차 (9개월)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">비교 검사 (사후)</label>
-            <select id="analysisCompareRound" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-indigo-500">
-              <option value="post1">사후 1차 (3개월)</option>
-              <option value="post2">사후 2차 (6개월)</option>
-              <option value="post3">사후 3차 (9개월)</option>
-              <option value="post4">사후 4차 (12개월)</option>
-              <option value="pre">사전검사 (단독 확인)</option>
-            </select>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <button id="btnPrintReport" class="flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
-              인쇄 / PDF 저장
-            </button>
-          </div>
+          <button id="btnPrintReport" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold">
+            인쇄 / PDF 저장
+          </button>
         </div>
-        <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-            <input id="chkIncludeItemsInPrint" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" />
-            <span class="font-medium text-slate-700">인쇄/PDF 저장 시 문항별 전체 점수표 포함</span>
-          </label>
-          <span>※ 연도 필터는 <strong>검사 실시일</strong> 기준입니다. 인쇄 창에서 <strong>'PDF로 저장'</strong>을 선택하세요.</span>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <select id="analysisYouthSelect" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"></select>
+          <select id="analysisYearFilter" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"><option value="all">전체 연도</option></select>
+          <select id="analysisBaseRound" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+            <option value="pre">사전검사</option>
+            <option value="post1">사후 1차</option>
+            <option value="post2">사후 2차</option>
+            <option value="post3">사후 3차</option>
+          </select>
+          <select id="analysisCompareRound" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+            <option value="post1">사후 1차</option>
+            <option value="post2">사후 2차</option>
+            <option value="post3">사후 3차</option>
+            <option value="post4">사후 4차</option>
+          </select>
         </div>
       </div>
 
-      <div id="analysisEmptyState" class="no-print bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
-        <h3 class="text-base font-bold text-slate-800">분석할 대상자를 선택해 주세요</h3>
-        <p class="text-sm text-slate-500 mt-1">입력된 사전·사후 검사 점수를 바탕으로 영역별 비교 차트와 종합 소견을 확인할 수 있습니다.</p>
-      </div>
-
-      <div id="analysisReportArea" class="hidden space-y-6">
-        <div class="print-only border-b-2 border-slate-800 pb-3 mb-4">
-          <div class="flex items-end justify-between">
-            <div>
-              <p class="text-xs font-semibold text-indigo-700 tracking-wide">의정부시여자단기청소년쉼터</p>
-              <h1 class="text-2xl font-bold text-slate-900 mt-0.5">자립준비도 사전·사후 비교분석 결과보고서</h1>
-            </div>
-            <div class="text-right text-xs text-slate-600">
-              <p id="printGeneratedDate">출력일: -</p>
-              <p id="printScaleTitle">척도구분: -</p>
-            </div>
-          </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-5 print-shadow-none">
+        <div id="analysisSummary" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700">대상자를 선택하세요.</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="h-72 border border-slate-100 rounded-xl p-3"><canvas id="radarChartCanvas"></canvas></div>
+          <div class="h-72 border border-slate-100 rounded-xl p-3"><canvas id="barChartCanvas"></canvas></div>
         </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm print-shadow-none p-5 print-break-inside-avoid">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-            <div class="flex items-center gap-3">
-              <span id="repGroupBadge" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">만 15 ~ 17세</span>
-              <h2 id="repYouthName" class="text-xl font-bold text-slate-900">-</h2>
-              <span class="text-xs text-slate-500">소속: 의정부시여자단기청소년쉼터</span>
-            </div>
-            <div class="text-xs text-slate-600 flex flex-wrap gap-3">
-              <span id="repEntryDate">입소일: -</span>
-              <span id="repTeacher">담당자: -</span>
-              <span id="repCompareLabel" class="font-semibold text-indigo-700">비교: -</span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-              <p class="text-xs font-medium text-slate-500" id="kpiBaseTitle">사전검사 전체 평균</p>
-              <div class="mt-1 flex items-baseline gap-2">
-                <span id="kpiBaseAvg" class="text-2xl font-bold text-slate-800">-</span>
-                <span id="kpiBasePct" class="text-sm font-semibold text-slate-500">(-%)</span>
-              </div>
-              <p id="kpiBaseDate" class="text-[11px] text-slate-400 mt-1">검사일: -</p>
-            </div>
-
-            <div class="rounded-xl bg-indigo-50/70 border border-indigo-200 p-3.5">
-              <p class="text-xs font-medium text-indigo-700" id="kpiCompTitle">사후검사 전체 평균</p>
-              <div class="mt-1 flex items-baseline gap-2">
-                <span id="kpiCompAvg" class="text-2xl font-bold text-indigo-800">-</span>
-                <span id="kpiCompPct" class="text-sm font-semibold text-indigo-600">(-%)</span>
-              </div>
-              <p id="kpiCompDate" class="text-[11px] text-indigo-500 mt-1">검사일: -</p>
-            </div>
-
-            <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5">
-              <p class="text-xs font-medium text-emerald-700">사전 대비 변화량</p>
-              <div class="mt-1 flex items-baseline gap-2">
-                <span id="kpiDiffAvg" class="text-2xl font-bold text-emerald-700">-</span>
-                <span id="kpiDiffPct" class="text-sm font-semibold text-emerald-600">(-%p)</span>
-              </div>
-              <p id="kpiDiffNote" class="text-[11px] text-emerald-600 mt-1">환산점수(100점 만점 기준)</p>
-            </div>
-
-            <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3.5">
-              <p class="text-xs font-medium text-amber-800">집중 지원 필요 영역</p>
-              <p id="kpiWeakDomains" class="text-sm font-bold text-amber-900 mt-1.5 leading-snug">-</p>
-              <p class="text-[11px] text-amber-700 mt-1">평균 2.50점(62.5%) 미만 우선</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 print-break-inside-avoid">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm print-shadow-none p-5">
-            <h3 class="text-sm font-bold text-slate-800 mb-3">영역별 사전·사후 균형도 (레이더 차트)</h3>
-            <div class="relative h-72 w-full flex items-center justify-center">
-              <canvas id="radarChartCanvas"></canvas>
-            </div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm print-shadow-none p-5">
-            <h3 class="text-sm font-bold text-slate-800 mb-3">영역별 환산점수(100점 만점) 비교</h3>
-            <div class="relative h-72 w-full flex items-center justify-center">
-              <canvas id="barChartCanvas"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <div id="trendChartCard" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm print-shadow-none p-5 print-break-inside-avoid">
-          <h3 class="text-sm font-bold text-slate-800 mb-3">3개월 주기 자립준비도 전체 환산점수(%) 변화 추이</h3>
-          <div class="relative h-56 w-full">
-            <canvas id="trendChartCanvas"></canvas>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm print-shadow-none p-5 print-break-inside-avoid">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold text-slate-800">영역별 사전·사후 상세 비교표</h3>
-            <span class="text-xs text-slate-500">환산점수 = 영역 평균 × 25 (100점 만점)</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-xs">
-                  <th class="py-2.5 px-3 text-left font-bold">자립준비 영역</th>
-                  <th class="py-2.5 px-2 text-center font-bold">문항수</th>
-                  <th class="py-2.5 px-3 text-center font-bold" id="tblBaseCol">사전 평균(환산)</th>
-                  <th class="py-2.5 px-3 text-center font-bold" id="tblCompCol">사후 평균(환산)</th>
-                  <th class="py-2.5 px-3 text-center font-bold">변화량</th>
-                  <th class="py-2.5 px-3 text-left font-bold">수준 진단</th>
-                </tr>
-              </thead>
-              <tbody id="domainCompareTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border-2 border-indigo-200 shadow-sm print-shadow-none p-5 print-break-inside-avoid">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-6 rounded-full bg-indigo-600 inline-block"></span>
-              <h3 class="text-base font-bold text-slate-900">종합 진단 및 사후 변화 종합 소견</h3>
-            </div>
-            <div class="no-print flex items-center gap-2">
-              <button id="btnAutoGenerateOpinion" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold border border-indigo-200 transition">
-                ✨ 점수 기반 소견 자동 생성
-              </button>
-              <button id="btnSaveOpinion" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
-                소견 저장·동기화
-              </button>
-            </div>
-          </div>
-
-          <div class="no-print mt-3">
-            <textarea id="opinionTextarea" rows="7" placeholder="점수 기반 자동 생성 버튼을 누르거나, 담당 선생님의 종합 진단 및 사후 변화 소견을 자유롭게 작성해 주세요."
-              class="w-full rounded-xl border border-slate-300 p-3.5 text-sm leading-relaxed text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
-          </div>
-
-          <div id="opinionPrintBox" class="print-only mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm leading-relaxed text-slate-800 whitespace-pre-wrap min-h-[120px]"></div>
-
-          <div class="print-only mt-6 pt-4 border-t border-slate-200 flex justify-between items-center text-xs text-slate-600">
-            <span>기관명: 의정부시여자단기청소년쉼터</span>
-            <span>작성 담당자: <strong id="printSignerName" class="text-slate-900">-</strong> (인)</span>
-          </div>
-        </div>
-
-        <div id="itemBreakdownSection" class="bg-white rounded-2xl border border-slate-200 shadow-sm print-shadow-none p-5">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold text-slate-800">척도지 문항별 전체 점수 비교</h3>
-            <button id="btnToggleItemTable" class="no-print text-xs font-semibold text-indigo-600 hover:text-indigo-800">접기 / 펼치기</button>
-          </div>
-          <div id="itemBreakdownWrapper" class="overflow-x-auto">
-            <table class="w-full text-xs border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-y border-slate-200 text-slate-600">
-                  <th class="py-2 px-2 text-center w-12">번호</th>
-                  <th class="py-2 px-2 text-left w-28">영역</th>
-                  <th class="py-2 px-2 text-left">문항 내용</th>
-                  <th class="py-2 px-2 text-center w-16">사전</th>
-                  <th class="py-2 px-2 text-center w-16">사후</th>
-                  <th class="py-2 px-2 text-center w-16">증감</th>
-                </tr>
-              </thead>
-              <tbody id="itemCompareTableBody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
+        <div class="space-y-2">
+          <label class="block text-sm font-bold text-slate-800">담당 선생님 종합 소견</label>
+          <textarea id="opinionTextarea" rows="4" placeholder="대상자 강점, 취약 영역, 향후 자립지원 계획을 입력하세요." class="w-full rounded-xl border border-slate-300 p-3 text-sm"></textarea>
+          <button id="btnSaveOpinion" type="button" class="no-print px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold">소견 저장</button>
         </div>
       </div>
     </section>
 
     <!-- TAB 3: 집단별 비교분석 -->
-    <section id="tab-group" class="tab-panel hidden no-print space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">연령 집단별 영역 평균 비교분석</h2>
-            <p class="text-xs text-slate-500 mt-0.5">의정부시여자단기청소년쉼터 전체 입소 청소년의 검사 실시 연도 기준 사전·사후 평균 변화를 집단별로 분석합니다.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-            <select id="groupYearFilter" aria-label="검사 실시 연도" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:ring-2 focus:ring-indigo-500">
-              <option value="all">전체 연도</option>
-            </select>
-            <div class="inline-flex rounded-xl bg-slate-100 p-1">
-              <button data-group-filter="15_17" class="group-toggle-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-700 shadow-sm transition">
-                만 15 ~ 17세 (51문항)
-              </button>
-              <button data-group-filter="18_24" class="group-toggle-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
-                만 18 ~ 24세 (43문항)
-              </button>
-            </div>
-          </div>
+    <section id="tab-group" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">집단별 비교분석 (검사 실시 연도 기준)</h2>
+          <p class="text-xs text-slate-500">연령 집단별 사전·최근 사후 평균 백분율을 비교합니다.</p>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
-            <p class="text-xs font-medium text-slate-500">해당 집단 등록 인원</p>
-            <p id="grpTotalCount" class="text-2xl font-bold text-slate-900 mt-1">0명</p>
-            <p id="grpPrePostCount" class="text-xs text-slate-500 mt-1">사전 완료 0명 / 사후 완료 0명</p>
-          </div>
-          <div class="rounded-xl bg-indigo-50/70 border border-indigo-200 p-4">
-            <p class="text-xs font-medium text-indigo-700">집단 사전검사 평균</p>
-            <p id="grpPreAvg" class="text-2xl font-bold text-indigo-900 mt-1">-</p>
-            <p class="text-xs text-indigo-600 mt-1">전체 영역 환산점수(100점 만점)</p>
-          </div>
-          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-4">
-            <p class="text-xs font-medium text-emerald-700">집단 최근 사후검사 평균</p>
-            <p id="grpPostAvg" class="text-2xl font-bold text-emerald-800 mt-1">-</p>
-            <p id="grpDiffText" class="text-xs text-emerald-600 mt-1">사전 대비 변화: -</p>
-          </div>
-        </div>
-
-        <div class="mt-6">
-          <h3 class="text-sm font-bold text-slate-800 mb-3">집단 영역별 사전 vs 최근 사후 평균 환산점수(%)</h3>
-          <div class="relative h-80 w-full">
-            <canvas id="groupCompareChartCanvas"></canvas>
-          </div>
-        </div>
-
-        <div class="mt-6 overflow-x-auto">
-          <table class="w-full text-sm border-collapse">
-            <thead>
-              <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-xs">
-                <th class="py-2.5 px-3 text-left font-bold">영역명</th>
-                <th class="py-2.5 px-3 text-center font-bold">사전 평균 (환산%)</th>
-                <th class="py-2.5 px-3 text-center font-bold">최근 사후 평균 (환산%)</th>
-                <th class="py-2.5 px-3 text-center font-bold">집단 변화량</th>
-              </tr>
-            </thead>
-            <tbody id="groupCompareTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-          </table>
+        <div class="flex flex-wrap gap-2">
+          <select id="groupYearFilter" class="rounded-xl border border-slate-300 px-3 py-2 text-sm"><option value="all">전체 연도</option></select>
+          <button data-group="15_17" type="button" class="group-btn px-3 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">만 15~17세</button>
+          <button data-group="18_24" type="button" class="group-btn px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">만 18~24세</button>
         </div>
       </div>
+      <div class="h-80 border border-slate-100 rounded-xl p-3"><canvas id="groupCompareChartCanvas"></canvas></div>
     </section>
 
     <!-- TAB 4: 공유 자료실 -->
-    <section id="tab-repository" class="tab-panel hidden no-print space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-          <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-base font-bold text-slate-900">쉼터 통합 공유 자료실 (실시간 저장·축적)</h2>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">실시간 자동 동기화</span>
-            </div>
-            <p class="text-xs text-slate-500 mt-1">선생님들이 입력하고 저장한 모든 대상자 척도 결과와 소견이 사이트 내에 자동 축적되며, 다른 선생님 화면에도 즉시 동기화됩니다.</p>
-          </div>
-          <button id="btnRepoNewYouth" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition self-start md:self-auto">
-            + 새 대상자 등록
-          </button>
+    <section id="tab-repository" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-bold text-slate-900">공유 자료실</h2>
+        <div class="flex items-center gap-2">
+          <label class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold cursor-pointer">
+            JSON 불러오기
+            <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+          </label>
+          <button id="btnExportJson" type="button" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">JSON 내보내기</button>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
-          <div class="sm:col-span-2">
-            <input id="repoSearchInput" type="text" placeholder="대상자 이름 또는 담당 선생님 성함으로 검색..."
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
-          </div>
-          <div>
-            <select id="repoGroupFilter" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:ring-2 focus:ring-indigo-500">
-              <option value="all">전체 집단 보기</option>
-              <option value="15_17">만 15 ~ 17세 (51문항)</option>
-              <option value="18_24">만 18 ~ 24세 (43문항)</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="permissionHelpBanner" class="hidden mt-4 rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="leading-relaxed">
-            <strong>권한 제한으로 실시간 동기화가 꺼져 있습니다.</strong> 현재 세션에서만 입력·분석·PDF 저장이 가능하므로, 다른 선생님께 전달할 때는 <strong>파일 내보내기(JSON)</strong>로 저장해 주세요.
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="btnExportJson" type="button" class="px-3 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-bold transition">파일 내보내기</button>
-            <label class="px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold cursor-pointer transition">
-              파일 불러오기
-              <input id="inputImportJson" type="file" accept=".json,application/json" class="hidden" />
-            </label>
-          </div>
-        </div>
-
-        <div class="mt-4 overflow-x-auto">
-          <table class="w-full text-sm border-collapse">
-            <thead>
-              <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 text-xs">
-                <th class="py-3 px-3 text-left font-bold">대상자명 / 집단</th>
-                <th class="py-3 px-3 text-left font-bold">입소일 / 담당자</th>
-                <th class="py-3 px-3 text-left font-bold">검사 진행 현황 (3개월 주기)</th>
-                <th class="py-3 px-3 text-left font-bold">최근 수정 정보</th>
-                <th class="py-3 px-3 text-center font-bold">관리</th>
-              </tr>
-            </thead>
-            <tbody id="repoTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-          <div id="repoEmptyMessage" class="hidden py-12 text-center text-sm text-slate-500">
-            저장된 대상자 자료가 없습니다. 상단의 <strong>'+ 새 대상자 등록'</strong> 버튼을 눌러 첫 데이터를 입력해 보세요.
-          </div>
-        </div>
-
-        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-          <span>소속 기관: 의정부시여자단기청소년쉼터</span>
-          <span>현재 접속 세션 ID: <code id="sessionUserIdDisplay" class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-600">연결 대기 중...</code></span>
-        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-y text-xs text-slate-600">
+              <th class="py-2.5 px-3 text-left">이름</th>
+              <th class="py-2.5 px-3 text-left">집단</th>
+              <th class="py-2.5 px-3 text-left">담당</th>
+              <th class="py-2.5 px-3 text-center">관리</th>
+            </tr>
+          </thead>
+          <tbody id="repoTableBody" class="divide-y"></tbody>
+        </table>
       </div>
     </section>
   </main>
 
-  <!-- 모달들 -->
-  <div id="newYouthModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">새 대상자 등록</h3>
-        <button id="btnCloseNewModal" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
+  <!-- 공유 & 연동 모달 -->
+  <div id="shareGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-lg p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">선생님 링크 공유 및 연동</h3>
+        <button id="btnCloseShareModal" type="button" class="text-slate-500 hover:text-slate-800 font-bold">✕</button>
       </div>
-      <div class="p-5 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">쉼터 기관명</label>
-          <input type="text" value="의정부시여자단기청소년쉼터" disabled
-            class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-600" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">대상자 성명 (또는 가명/이니셜) <span class="text-rose-500">*</span></label>
-          <input id="modalYouthName" type="text" placeholder="예: 김OO"
-            class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">연령 집단 (척도 구분) <span class="text-rose-500">*</span></label>
-          <select id="modalYouthGroup" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium focus:ring-2 focus:ring-indigo-500">
-            <option value="15_17">만 15 ~ 17세 (자립지원 표준화 프로그램 · 51문항)</option>
-            <option value="18_24">만 18 ~ 24세 (자립준비도 척도 개정판 · 43문항)</option>
-          </select>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">입소일</label>
-            <input id="modalEntryDate" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">담당 선생님</label>
-            <input id="modalTeacherName" type="text" placeholder="예: 이OO"
-              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500" />
-          </div>
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-slate-700">공유 링크 (현재 Workspace 반영)</label>
+        <div class="flex gap-2">
+          <input id="shareLinkInput" type="text" readonly class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-mono" />
+          <button id="btnCopyShareLink" type="button" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">복사</button>
         </div>
       </div>
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-        <button id="btnCancelNewModal" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200 transition">취소</button>
-        <button id="btnConfirmNewYouth" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">등록 및 척도 입력</button>
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-slate-700">Workspace 코드</label>
+        <div class="flex gap-2">
+          <input id="workspaceCodeInput" type="text" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
+          <button id="btnApplyWorkspaceCode" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">방 연결</button>
+        </div>
+      </div>
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-slate-700">Google 스프레드시트 웹앱 URL (/exec)</label>
+        <div class="flex gap-2">
+          <input id="sheetsWebhookInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
+          <button id="btnSaveSheetsWebhook" type="button" class="px-3 py-2 rounded-xl bg-sky-700 text-white text-xs font-bold">저장</button>
+          <button id="btnSyncAllToSheets" type="button" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">전체 전송</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <div id="deleteConfirmModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
-      <div class="p-5">
-        <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
-        </div>
-        <h3 class="text-base font-bold text-slate-900">대상자 자료를 삭제하시겠습니까?</h3>
-        <p id="deleteConfirmDesc" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-          삭제 시 해당 대상자의 모든 사전·사후 검사 기록과 종합 소견이 공유 자료실에서 영구 삭제됩니다.
-        </p>
-      </div>
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-        <button id="btnCancelDelete" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200 transition">취소</button>
-        <button id="btnExecuteDelete" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm transition">삭제하기</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="shareGuideModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden max-h-[92vh] flex flex-col">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <h3 class="text-base font-bold text-slate-900">선생님들과 링크 공유하기</h3>
-        <button id="btnCloseShareModal" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
-      </div>
-      <div class="p-5 space-y-4 text-sm text-slate-700 overflow-y-auto">
-        <div id="directLinkBox" class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <label for="shareLinkInput" class="block text-xs font-bold text-slate-700">선생님 공유 링크 (현재 Workspace 반영)</label>
-            <span id="shareLinkStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">확인 중</span>
-          </div>
-          <div class="flex gap-2">
-            <input id="shareLinkInput" type="text" readonly
-              class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-700 font-mono" />
-            <button id="btnCopyShareLink" type="button"
-              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold whitespace-nowrap transition">
-              링크 복사
-            </button>
-          </div>
-          <p id="shareLinkHint" class="text-[11px] text-slate-500 leading-relaxed"></p>
-        </div>
-
-        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-800 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <label for="workspaceCodeInput" class="font-bold text-slate-900">쉼터 공유 Workspace 코드 (실시간 동기화 키)</label>
-            <span id="workspaceActiveBadge" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-semibold">기본 방</span>
-          </div>
-          <div class="flex gap-2">
-            <input id="workspaceCodeInput" type="text" placeholder="예: uijeongbu-shelter-main"
-              class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-indigo-500" />
-            <button id="btnApplyWorkspaceCode" type="button"
-              class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap transition">
-              방 연결
-            </button>
-          </div>
-        </div>
-
-        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-700 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-slate-900">동기화 상태 점검</span>
-            <button id="btnRunSyncCheck" type="button"
-              class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition">
-              지금 다시 점검
-            </button>
-          </div>
-          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
-            <div><span class="text-slate-500">연결 상태:</span> <strong id="diagConnState" class="text-slate-800">확인 중...</strong></div>
-            <div><span class="text-slate-500">인증 상태:</span> <strong id="diagAuthState" class="text-slate-800">확인 중...</strong></div>
-            <div><span class="text-slate-500">마지막 동기화:</span> <strong id="diagLastSync" class="text-slate-800">-</strong></div>
-            <div><span class="text-slate-500">현재 방 / 전체 문서:</span> <strong id="diagDocCounts" class="text-slate-800">0 / 0건</strong></div>
-          </dl>
-          <p class="text-[11px] text-slate-500 break-all">저장 경로: <code id="diagCollectionPath" class="bg-white border border-slate-200 px-1.5 py-0.5 rounded text-slate-700">-</code></p>
-          <p id="diagDetailMessage" class="text-[11px] text-slate-600 leading-relaxed"></p>
-        </div>
-
-        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold">내장 DB 설정 (완전 자동화 적용됨)</span>
-            <span id="customDbStatusBadge" class="px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 font-semibold">내장됨</span>
-          </div>
-          <p class="text-[11px] text-emerald-900/90 leading-relaxed">
-            이 파일에는 Firebase 설정이 기본 내장되어 있어 GitHub Pages로 배포하면 새로고침·다른 기기 접속 시에도 자동으로 연결됩니다.
-          </p>
-          <textarea id="customFirebaseConfigInput" rows="3"
-            class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-[11px] font-mono text-slate-800 focus:ring-2 focus:ring-emerald-500"></textarea>
-          <div class="flex justify-end gap-2">
-            <button id="btnClearCustomDbConfig" type="button"
-              class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[11px] font-bold transition">
-              내장값 복원
-            </button>
-            <button id="btnConnectCustomDbConfig" type="button"
-              class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold transition">
-              DB 연결 시도
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end shrink-0">
-        <button id="btnCloseShareModalBottom" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold transition">확인</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toastContainer" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+  <!-- 토스트 알림 -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyDdGYoy6-RwInfftMzS0ACW53OHdL4CL3U",
@@ -742,21 +360,15 @@
       appId: "1:852375317282:web:cddd38ab9617f52fc0137b",
       measurementId: "G-P59D53740E"
     };
-
     const SHELTER_NAME = "의정부시여자단기청소년쉼터";
-
-    const ROUNDS = [
-      { key: "pre", label: "사전검사 (입소/연초)", short: "사전" },
-      { key: "post1", label: "사후 1차 (3개월)", short: "3개월" },
-      { key: "post2", label: "사후 2차 (6개월)", short: "6개월" },
-      { key: "post3", label: "사후 3차 (9개월)", short: "9개월" },
-      { key: "post4", label: "사후 4차 (12개월)", short: "12개월" }
-    ];
+    const DEFAULT_WORKSPACE = "uijeongbu-shelter-main";
+    const WS_KEY = "uys_shelter_workspace_code";
+    const SHEETS_KEY = "uys_shelter_sheets_webhook_url";
 
     const SCALES = {
       "15_17": {
         title: "만 15 ~ 17세 (자립지원 표준화 프로그램)",
-        shortTitle: "만 15 ~ 17세",
+        shortTitle: "만 15~17세",
         totalItems: 51,
         domains: [
           {
@@ -857,1430 +469,513 @@
       },
       "18_24": {
         title: "만 18 ~ 24세 (자립준비도 척도 개정판)",
-        shortTitle: "만 18 ~ 24세",
+        shortTitle: "만 18~24세",
         totalItems: 43,
         domains: [
           {
             id: "will",
             name: "자립의지",
             items: [
-              { id: 1, type: "태도", keyword: "목표의식", text: "나는 자립을 위한 구체적이고 현실적인 목표나 계획이 있다." },
-              { id: 2, type: "태도", keyword: "실천여부", text: "나는 자립계획에 따라 자립준비를 구체적으로 실천하고 있다." },
-              { id: 3, type: "태도", keyword: "어려움극복", text: "나는 자립과정에서 어떤 어려움이 닥치더라도 참고 이겨낼 자신이 있다." },
-              { id: 4, type: "태도", keyword: "적극성", text: "나는 자립을 위해 정보탐색이나 새로운 시도 등 적극적인 노력을 하고 있다." }
+              { id: 1, text: "나는 자립을 위한 구체적이고 현실적인 목표나 계획이 있다." },
+              { id: 2, text: "나는 자립계획에 따라 자립준비를 구체적으로 실천하고 있다." },
+              { id: 3, text: "나는 자립과정에서 어떤 어려움이 닥치더라도 참고 이겨낼 자신이 있다." },
+              { id: 4, text: "나는 자립을 위해 정보탐색이나 새로운 시도 등 적극적인 노력을 하고 있다." }
             ]
           },
           {
             id: "housing",
             name: "주거관리",
             items: [
-              { id: 5, type: "지식", keyword: "집점검", text: "나는 집을 구할 때 점검해야 할 기본사항들(냉난방, 누수, 주변환경)을 잘 알고 있다." },
-              { id: 6, type: "지식", keyword: "계약", text: "나는 집을 계약할 때 주의해서 확인해야 할 사항들을 알고 있다." },
-              { id: 7, type: "지식", keyword: "하자발견", text: "나는 집을 구한 후 하자 발견 시 대처방법을 알고 있다." },
-              { id: 8, type: "지식", keyword: "공과금", text: "나는 집에 주거 시 납부해야 할 공과금의 종류와 납부 방법을 잘 알고 있다." }
+              { id: 5, text: "나는 집을 구할 때 점검해야 할 기본사항들(냉난방, 누수, 주변환경)을 잘 알고 있다." },
+              { id: 6, text: "나는 집을 계약할 때 주의해서 확인해야 할 사항들을 알고 있다." },
+              { id: 7, text: "나는 집을 구한 후 하자 발견 시 대처방법을 알고 있다." },
+              { id: 8, text: "나는 집에 주거 시 납부해야 할 공과금의 종류와 납부 방법을 잘 알고 있다." }
             ]
           },
           {
             id: "daily_18",
             name: "일상생활기술",
             items: [
-              { id: 9, type: "태도", keyword: "설거지등", text: "나는 식사 후 설거지나 잔반(음식물 찌꺼기) 처리를 미루지 않는다." },
-              { id: 10, type: "기술", keyword: "주방청결", text: "나는 행주 살균, 씽크대 및 주방후드(환풍시설) 청소 등 주방 위생청결 방법을 알고 실천한다." },
-              { id: 11, type: "태도", keyword: "집안청소", text: "나는 평소에 집안 청소와 정리정돈을 깔끔하게 하는 편이다." },
-              { id: 12, type: "기술", keyword: "세탁", text: "나는 옷 종류에 맞게 세탁, 건조, 보관을 한다." },
-              { id: 13, type: "태도", keyword: "안전점검", text: "나는 외출할 때 가스불이나 전기스위치 차단(Off) 등 화재 안전상태를 항상 점검한다." }
+              { id: 9, text: "나는 식사 후 설거지나 잔반(음식물 찌꺼기) 처리를 미루지 않는다." },
+              { id: 10, text: "나는 행주 살균, 씽크대 및 주방후드(환풍시설) 청소 등 주방 위생청결 방법을 알고 실천한다." },
+              { id: 11, text: "나는 평소에 집안 청소와 정리정돈을 깔끔하게 하는 편이다." },
+              { id: 12, text: "나는 옷 종류에 맞게 세탁, 건조, 보관을 한다." },
+              { id: 13, text: "나는 외출할 때 가스불이나 전기스위치 차단(Off) 등 화재 안전상태를 항상 점검한다." }
             ]
           },
           {
-            id: "food",
+            id: 14,
             name: "음식관리",
             items: [
-              { id: 14, type: "지식", keyword: "영양식단", text: "나는 필요한 영양소를 고려하여 식단(음식메뉴)을 준비할 수 있다." },
-              { id: 15, type: "기술", keyword: "조리방법", text: "나는 조리방법을 모르는 음식은 레시피(조리방법)를 검색하고 활용해서 만들 수 있다." },
-              { id: 16, type: "지식", keyword: "음식보관", text: "나는 음식물 종류에 맞는 보관방법(냉동, 냉장 등)을 알고 있다." }
+              { id: 14, text: "나는 필요한 영양소를 고려하여 식단(음식메뉴)을 준비할 수 있다." },
+              { id: 15, text: "나는 조리방법을 모르는 음식은 레시피(조리방법)를 검색하고 활용해서 만들 수 있다." },
+              { id: 16, text: "나는 음식물 종류에 맞는 보관방법(냉동, 냉장 등)을 알고 있다." }
             ]
           },
           {
-            id: "job_prep",
+            id: 17,
             name: "직업준비",
             items: [
-              { id: 17, type: "태도", keyword: "직업정보", text: "나는 관심 있는 직업을 구하기 위해 직업정보사이트(워크넷, 커리어넷 등)나 인터넷 자료 등을 통해 수시로 직업정보를 알아본다." },
-              { id: 18, type: "태도", keyword: "직업체험", text: "나는 직업에 종사하는 사람을 만나거나 직업체험을 통해 관심 있는 직업에 대해 적극적으로 알아본다." },
-              { id: 19, type: "지식", keyword: "직업적성", text: "나는 나의 관심과 적성에 맞는 직업이 무엇인지 알고 있다." },
-              { id: 20, type: "태도", keyword: "취업경험", text: "나는 긍정적인 취업경험을 통해 적절한 직업선택에 대한 자신감을 갖고 있다." },
-              { id: 21, type: "기술", keyword: "구직기술", text: "나는 이력서와 자기소개서를 제대로 작성할 수 있다." }
+              { id: 17, text: "나는 관심 있는 직업을 구하기 위해 직업정보사이트(워크넷, 커리어넷 등)나 인터넷 자료 등을 통해 수시로 직업정보를 알아본다." },
+              { id: 18, text: "나는 직업에 종사하는 사람을 만나거나 직업체험을 통해 관심 있는 직업에 대해 적극적으로 알아본다." },
+              { id: 19, text: "나는 나의 관심과 적성에 맞는 직업이 무엇인지 알고 있다." },
+              { id: 20, text: "나는 긍정적인 취업경험을 통해 적절한 직업선택에 대한 자신감을 갖고 있다." },
+              { id: 21, text: "나는 이력서와 자기소개서를 제대로 작성할 수 있다." }
             ]
           },
           {
-            id: "job_adapt",
+            id: 22,
             name: "직장적응",
             items: [
-              { id: 22, type: "지식", keyword: "근로권", text: "나는 기본적인 근로자의 권리와 의무를 알고 있다." },
-              { id: 23, type: "지식", keyword: "부당대처", text: "나는 임금체불이나 부당해고 등 직장에서 불합리한 일을 당했을 때 대처방법을 알고 있다." },
-              { id: 24, type: "기술", keyword: "문제해결", text: "나는 직장상사나 동료, 고객 등과의 마찰이 생겼을 때 원만하게 해결할 수 있다." }
+              { id: 22, text: "나는 기본적인 근로자의 권리와 의무를 알고 있다." },
+              { id: 23, text: "나는 임금체불이나 부당해고 등 직장에서 불합리한 일을 당했을 때 대처방법을 알고 있다." },
+              { id: 24, text: "나는 직장상사나 동료, 고객 등과의 마찰이 생겼을 때 원만하게 해결할 수 있다." }
             ]
           },
           {
-            id: "economy",
+            id: 25,
             name: "경제관리",
             items: [
-              { id: 25, type: "태도", keyword: "가격품질", text: "나는 물건을 사기 전에 가격과 품질을 신중하게 비교해본다." },
-              { id: 26, type: "태도", keyword: "충동구매", text: "나는 충동구매를 하지 않는다." },
-              { id: 27, type: "태도", keyword: "지출규모", text: "나는 수입을 고려하여 돈을 지출한다." },
-              { id: 28, type: "태도", keyword: "저축", text: "나는 매달 저축이나 적금을 하고 있다." }
+              { id: 25, text: "나는 물건을 사기 전에 가격과 품질을 신중하게 비교해본다." },
+              { id: 26, text: "나는 충동구매를 하지 않는다." },
+              { id: 27, text: "나는 수입을 고려하여 돈을 지출한다." },
+              { id: 28, text: "나는 매달 저축이나 적금을 하고 있다." }
             ]
           },
           {
-            id: "social_18",
+            id: 29,
             name: "사회기술",
             items: [
-              { id: 29, type: "태도", keyword: "옷차림", text: "나는 상황에 맞는 단정한 옷차림을 할 줄 안다." },
-              { id: 30, type: "기술", keyword: "의사소통", text: "나는 생각이나 감정을 다른 사람에게 적절하게 표현할 수 있다." },
-              { id: 31, type: "기술", keyword: "관계형성", text: "나는 건전한 대인관계를 맺는데 별 어려움이 없다." },
-              { id: 32, type: "태도", keyword: "시간관리", text: "나는 다른 사람과의 시간 약속을 잘 지킨다." },
-              { id: 33, type: "태도", keyword: "규범준수", text: "나는 조직의 규칙이나 사회의 공중도덕을 잘 지킨다." }
+              { id: 29, text: "나는 상황에 맞는 단정한 옷차림을 할 줄 안다." },
+              { id: 30, text: "나는 생각이나 감정을 다른 사람에게 적절하게 표현할 수 있다." },
+              { id: 31, text: "나는 건전한 대인관계를 맺는데 별 어려움이 없다." },
+              { id: 32, text: "나는 다른 사람과의 시간 약속을 잘 지킨다." },
+              { id: 33, text: "나는 조직의 규칙이나 사회의 공중도덕을 잘 지킨다." }
             ]
           },
           {
-            id: "resource",
+            id: 34,
             name: "자원활용",
             items: [
-              { id: 34, type: "기술", keyword: "대중교통", text: "나는 대중교통(버스, 지하철, 기차 등)을 이용해 원하는 목적지에 잘 찾아갈 수 있다." },
-              { id: 35, type: "기술", keyword: "문서발급", text: "나는 공공기관(주민센터, 시군구청 등)에 방문하거나 인터넷을 통해 필요한 문서를 발급받을 수 있다." },
-              { id: 36, type: "기술", keyword: "공공서비스", text: "나는 공공시설(병원, 은행, 도서관 등)에서 제공하는 서비스를 이용할 수 있다." },
-              { id: 37, type: "기술", keyword: "의료서비스", text: "나는 질병이 발생할 경우 적절한 의료시설에 가서 치료를 받을 수 있다." }
+              { id: 34, text: "나는 대중교통(버스, 지하철, 기차 등)을 이용해 원하는 목적지에 잘 찾아갈 수 있다." },
+              { id: 35, text: "나는 공공기관(주민센터, 시군구청 등)에 방문하거나 인터넷을 통해 필요한 문서를 발급받을 수 있다." },
+              { id: 36, text: "나는 공공시설(병원, 은행, 도서관 등)에서 제공하는 서비스를 이용할 수 있다." },
+              { id: 37, text: "나는 질병이 발생할 경우 적절한 의료시설에 가서 치료를 받을 수 있다." }
             ]
           },
           {
-            id: "health",
+            id: 38,
             name: "건강관리",
             items: [
-              { id: 38, type: "태도", keyword: "신체건강", text: "나는 매주 규칙적인 운동을 통해 건강을 관리하고 있다." },
-              { id: 39, type: "태도", keyword: "식습관", text: "나는 건강에 해로운 음식이나 안 좋은 식습관(야식, 과식, 폭식)을 피하고 있다." },
-              { id: 40, type: "기술", keyword: "정신건강", text: "나는 스트레스를 해소할 수 있는 대처방법이 있다." }
+              { id: 38, text: "나는 매주 규칙적인 운동을 통해 건강을 관리하고 있다." },
+              { id: 39, text: "나는 건강에 해로운 음식이나 안 좋은 식습관(야식, 과식, 폭식)을 피하고 있다." },
+              { id: 40, text: "나는 스트레스를 해소할 수 있는 대처방법이 있다." }
             ]
           },
           {
-            id: "sex_protect",
+            id: 41,
             name: "성보호",
             items: [
-              { id: 41, type: "지식", keyword: "피임", text: "나는 원치 않는 임신을 예방하기 위한 피임방법을 알고 있다." },
-              { id: 42, type: "지식", keyword: "성폭력", text: "나는 성폭력 가해나 피해를 예방하고 대처하기 위한 기본 지식을 갖고 있다." },
-              { id: 43, type: "지식", keyword: "성병", text: "나는 성병 예방과 치료방법을 알고 있다." }
+              { id: 41, text: "나는 원치 않는 임신을 예방하기 위한 피임방법을 알고 있다." },
+              { id: 42, text: "나는 성폭력 가해나 피해를 예방하고 대처하기 위한 기본 지식을 갖고 있다." },
+              { id: 43, text: "나는 성병 예방과 치료방법을 알고 있다." }
             ]
           }
         ]
       }
     };
 
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let isCloudConnected = false;
-    let unsubscribeSnapshot = null;
-    let syncInitInFlight = false;
-    let runtimeFirebaseConfig = null;
-    const baseAppId = typeof __app_id !== "undefined" ? __app_id : "uijeongbu-shelter-app";
-    const DEFAULT_WORKSPACE = "uijeongbu-shelter-main";
-    let workspaceCode = DEFAULT_WORKSPACE;
+    let db = null, isCloud = false, allRecords = [], records = [], workspaceCode = DEFAULT_WORKSPACE, sheetsUrl = "";
+    let selectedYouthId = "", selectedRound = "pre", draftScores = {}, activeGroup = "15_17";
+    let radarChart = null, barChart = null, groupChart = null;
 
-    let syncDiag = {
-      stateLabel: "확인 중...",
-      authLabel: "미인증",
-      lastSyncAt: null,
-      detailMessage: "실시간 저장소 연결을 점검하고 있습니다."
+    const today = () => new Date().toISOString().slice(0, 10);
+    const normWs = (v) => (String(v || DEFAULT_WORKSPACE).trim().toLowerCase().replace(/[^a-z0-9-_]/g, "-") || DEFAULT_WORKSPACE);
+    const toast = (msg) => {
+      const el = document.createElement("div");
+      el.className = "px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold shadow-lg";
+      el.textContent = msg;
+      document.getElementById("toastContainer").appendChild(el);
+      setTimeout(() => el.remove(), 2500);
     };
+    const extractYear = (d) => (typeof d === "string" ? d.match(/\b(20\d{2})\b/)?.[1] || null : null);
 
-    let allSyncedRecords = [];
-    let youthRecords = [];
-    let selectedYouthId = "";
-    let selectedRound = "pre";
-    let quickGroup = "15_17";
-    let draftScores = {};
-    let activeTab = "input";
-    let activeGroupFilter = "15_17";
-    let pendingDeleteId = null;
-    let opinionDirty = false;
-    let lastLoadedOpinionYouthId = "";
-    let lastKnownRemoteOpinion = "";
-    let radarChart = null;
-    let barChart = null;
-    let trendChart = null;
-    let groupChart = null;
-
-    function getTodayStr() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    }
-
-    function normalizeWorkspaceCode(code) {
-      const clean = String(code || DEFAULT_WORKSPACE).trim().toLowerCase().replace(/[^a-z0-9-_]/g, "-");
-      return clean || DEFAULT_WORKSPACE;
-    }
-
-    function getCollectionPathText() {
-      return `/artifacts/${baseAppId}/public/data/youth_assessments`;
-    }
-
-    function getAssessmentsCollectionRef() {
-      return collection(db, "artifacts", baseAppId, "public", "data", "youth_assessments");
-    }
-
-    function getAssessmentDocRef(docId) {
-      return doc(db, "artifacts", baseAppId, "public", "data", "youth_assessments", docId);
-    }
-
-    function renderSyncDiagnostics() {
-      const connEl = document.getElementById("diagConnState");
-      const authEl = document.getElementById("diagAuthState");
-      const lastEl = document.getElementById("diagLastSync");
-      const countsEl = document.getElementById("diagDocCounts");
-      const pathEl = document.getElementById("diagCollectionPath");
-      const msgEl = document.getElementById("diagDetailMessage");
-      if (!connEl) return;
-
-      connEl.textContent = syncDiag.stateLabel;
-      authEl.textContent = syncDiag.authLabel;
-      lastEl.textContent = syncDiag.lastSyncAt
-        ? new Date(syncDiag.lastSyncAt).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
-        : "-";
-      countsEl.textContent = `${youthRecords.length} / ${allSyncedRecords.length}건`;
-      pathEl.textContent = getCollectionPathText();
-      msgEl.textContent = syncDiag.detailMessage || "";
-    }
-
-    function applyWorkspaceFilterAndRender(options = {}) {
-      const activeWs = normalizeWorkspaceCode(workspaceCode);
-      youthRecords = allSyncedRecords
-        .filter((r) => normalizeWorkspaceCode(r.workspaceCode || DEFAULT_WORKSPACE) === activeWs)
-        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-      renderSyncDiagnostics();
-      onRecordsUpdated(options);
-    }
-
-    function showToast(message, type = "success") {
-      const container = document.getElementById("toastContainer");
-      const toast = document.createElement("div");
-      const colors = {
-        success: "bg-emerald-600 text-white",
-        error: "bg-rose-600 text-white",
-        info: "bg-slate-800 text-white"
-      };
-      toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0`;
-      toast.textContent = message;
-      container.appendChild(toast);
-      requestAnimationFrame(() => toast.classList.remove("translate-y-2", "opacity-0"));
-      setTimeout(() => {
-        toast.classList.add("opacity-0", "translate-y-2");
-        setTimeout(() => toast.remove(), 300);
-      }, 3000);
-    }
-
-    function updateSyncBadge(status, text) {
-      const badge = document.getElementById("syncStatusBadge");
-      const helpBanner = document.getElementById("permissionHelpBanner");
-      if (status === "connected") {
-        badge.className = "inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:opacity-90 transition cursor-pointer";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>${text || "실시간 동기화 중"}`;
-        if (helpBanner) helpBanner.classList.add("hidden");
-      } else if (status === "saving") {
-        badge.className = "inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 hover:opacity-90 transition cursor-pointer";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span>${text || "저장 중..."}`;
-      } else {
-        badge.className = "inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 hover:opacity-90 transition cursor-pointer";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span>${text || "세션 임시 모드"}`;
-        if (helpBanner) helpBanner.classList.remove("hidden");
-      }
-      renderSyncDiagnostics();
-    }
-
-    async function initSyncEngine(options = {}) {
-      if (syncInitInFlight) return;
-      syncInitInFlight = true;
-      workspaceCode = normalizeWorkspaceCode(workspaceCode);
-
+    function syncUrlWs(ws) {
+      workspaceCode = normWs(ws);
+      try { localStorage.setItem(WS_KEY, workspaceCode); } catch (_) {}
       try {
-        if (typeof unsubscribeSnapshot === "function") {
-          unsubscribeSnapshot();
-          unsubscribeSnapshot = null;
+        const href = window.location.href || "";
+        if (/^https?:\/\//i.test(href) && !href.includes("about:srcdoc")) {
+          const u = new URL(href);
+          u.searchParams.set("ws", workspaceCode);
+          window.history.replaceState({}, "", u.toString());
         }
-
-        const envConfig =
-          typeof __firebase_config !== "undefined" && __firebase_config
-            ? (typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config)
-            : null;
-        const firebaseConfig = runtimeFirebaseConfig || envConfig || EMBEDDED_FIREBASE_CONFIG;
-
-        if (!firebaseConfig || !firebaseConfig.projectId) {
-          isCloudConnected = false;
-          syncDiag = {
-            stateLabel: "환경설정 없음 (임시 모드)",
-            authLabel: "미연결",
-            lastSyncAt: null,
-            detailMessage: "DB 설정이 없어 임시 메모리 모드로 동작합니다."
-          };
-          updateSyncBadge("offline", "임시 메모리 모드");
-          applyWorkspaceFilterAndRender();
-          return;
-        }
-
-        if (!db || !auth || options.reinitApp) {
-          const appName = options.reinitApp ? `shelter_custom_${Date.now()}` : "[DEFAULT]";
-          const app = appName === "[DEFAULT]" ? initializeApp(firebaseConfig) : initializeApp(firebaseConfig, appName);
-          auth = getAuth(app);
-          db = getFirestore(app);
-          currentUser = null;
-        }
-
-        if (!currentUser) {
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-            try {
-              const cred = await signInWithCustomToken(auth, __initial_auth_token);
-              currentUser = cred.user;
-              syncDiag.authLabel = "커스텀 토큰 인증 완료";
-            } catch (_) {
-              const cred = await signInAnonymously(auth);
-              currentUser = cred.user;
-              syncDiag.authLabel = "익명 인증 완료 (폴백)";
-            }
-          } else {
-            const cred = await signInAnonymously(auth);
-            currentUser = cred.user;
-            syncDiag.authLabel = "익명 인증 완료";
-          }
-        }
-
-        document.getElementById("sessionUserIdDisplay").textContent = currentUser.uid;
-        updateSyncBadge("saving", "동기화 경로 점검 중...");
-
-        const colRef = getAssessmentsCollectionRef();
-        let permissionFallbackDone = false;
-
-        unsubscribeSnapshot = onSnapshot(
-          colRef,
-          (snapshot) => {
-            const list = [];
-            snapshot.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
-            allSyncedRecords = list;
-            isCloudConnected = true;
-            syncDiag = {
-              stateLabel: "실시간 연결됨",
-              authLabel: syncDiag.authLabel.includes("완료") ? syncDiag.authLabel : "인증 완료",
-              lastSyncAt: Date.now(),
-              detailMessage: `정상적으로 동기화되었습니다. (Workspace '${workspaceCode}' 자동 연결)`
-            };
-            updateSyncBadge("connected", `동기화 연결됨 (${workspaceCode})`);
-            applyWorkspaceFilterAndRender({ fromSnapshot: true });
-          },
-          (error) => {
-            const code = error?.code || "unknown";
-            if (code === "permission-denied" && !permissionFallbackDone) {
-              permissionFallbackDone = true;
-              isCloudConnected = false;
-              if (typeof unsubscribeSnapshot === "function") {
-                unsubscribeSnapshot();
-                unsubscribeSnapshot = null;
-              }
-              syncDiag = {
-                stateLabel: "권한 제한 (permission-denied)",
-                authLabel: currentUser ? "인증 완료" : "미인증",
-                lastSyncAt: syncDiag.lastSyncAt,
-                detailMessage: "Firebase 콘솔에서 익명 로그인 및 Firestore 규칙을 확인해 주세요."
-              };
-              updateSyncBadge("offline", "권한 제한 · 임시 저장 모드");
-              applyWorkspaceFilterAndRender();
-              return;
-            }
-            isCloudConnected = false;
-            updateSyncBadge("offline", "동기화 재연결 필요");
-          }
-        );
-      } catch (err) {
-        isCloudConnected = false;
-        syncDiag = {
-          stateLabel: `초기화 실패 (${err?.code || "init-error"})`,
-          authLabel: "미연결",
-          lastSyncAt: null,
-          detailMessage: `Firebase 연결 실패: ${err?.message || "도메인 승인 및 API 키를 확인해 주세요."}`
-        };
-        updateSyncBadge("offline", "임시 메모리 모드");
-        applyWorkspaceFilterAndRender();
-      } finally {
-        syncInitInFlight = false;
-      }
+      } catch (_) {}
+      document.getElementById("workspaceCodeInput").value = workspaceCode;
+      document.getElementById("shareLinkInput").value = `https://msru88.github.io/UYS-independence/?ws=${encodeURIComponent(workspaceCode)}`;
     }
 
-    function getCurrentEditorName(fallback) {
-      return document.getElementById("globalTeacherName").value.trim() || fallback || "담당 선생님";
-    }
-
-    async function persistYouthRecord(record) {
-      record.workspaceCode = normalizeWorkspaceCode(record.workspaceCode || workspaceCode);
-      record.updatedAt = Date.now();
-      record.lastEditedBy = getCurrentEditorName(record.lastEditedBy || record.teacherName);
-
-      if (isCloudConnected && currentUser && db) {
-        updateSyncBadge("saving", "저장 및 동기화 중...");
-        try {
-          await setDoc(getAssessmentDocRef(record.id), record);
-          const idx = allSyncedRecords.findIndex((r) => r.id === record.id);
-          if (idx >= 0) allSyncedRecords[idx] = record;
-          else allSyncedRecords.unshift(record);
-          syncDiag.lastSyncAt = Date.now();
-          updateSyncBadge("connected", `실시간 동기화 완료 (${workspaceCode})`);
-          applyWorkspaceFilterAndRender();
-          return true;
-        } catch (err) {
-          showToast(`저장 오류 (${err?.code || "write-error"})`, "error");
-          return false;
-        }
-      } else {
-        const idx = allSyncedRecords.findIndex((r) => r.id === record.id);
-        if (idx >= 0) allSyncedRecords[idx] = record;
-        else allSyncedRecords.unshift(record);
-        applyWorkspaceFilterAndRender();
+    async function pushSheets(action, payload) {
+      if (!sheetsUrl) return false;
+      try {
+        await fetch(sheetsUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, shelter: SHELTER_NAME, workspaceCode, ...payload })
+        });
         return true;
+      } catch (_) { return false; }
+    }
+
+    function getCurrentGroup() {
+      if (selectedYouthId) {
+        const y = records.find((r) => r.id === selectedYouthId);
+        if (y?.group) return y.group;
       }
+      return document.getElementById("quickYouthGroup").value || "15_17";
     }
 
-    async function patchYouthRecord(youthId, patchFields, fullFallbackRecord) {
-      const meta = {
-        workspaceCode: normalizeWorkspaceCode(patchFields.workspaceCode || workspaceCode),
-        updatedAt: Date.now(),
-        lastEditedBy: getCurrentEditorName(fullFallbackRecord.lastEditedBy || fullFallbackRecord.teacherName)
-      };
-      fullFallbackRecord.workspaceCode = meta.workspaceCode;
-      fullFallbackRecord.updatedAt = meta.updatedAt;
-      fullFallbackRecord.lastEditedBy = meta.lastEditedBy;
-
-      if (isCloudConnected && currentUser && db) {
-        updateSyncBadge("saving", "저장 및 동기화 중...");
-        try {
-          const docRef = getAssessmentDocRef(youthId);
-          try {
-            await updateDoc(docRef, { ...patchFields, ...meta });
-          } catch (updateErr) {
-            if (updateErr?.code === "not-found") await setDoc(docRef, fullFallbackRecord);
-            else throw updateErr;
-          }
-          const idx = allSyncedRecords.findIndex((r) => r.id === youthId);
-          if (idx >= 0) allSyncedRecords[idx] = fullFallbackRecord;
-          else allSyncedRecords.unshift(fullFallbackRecord);
-          syncDiag.lastSyncAt = Date.now();
-          updateSyncBadge("connected", `실시간 동기화 완료 (${workspaceCode})`);
-          applyWorkspaceFilterAndRender();
-          return true;
-        } catch (err) {
-          showToast(`저장 오류 (${err?.code || "update-error"})`, "error");
-          return false;
-        }
-      } else {
-        const idx = allSyncedRecords.findIndex((r) => r.id === youthId);
-        if (idx >= 0) allSyncedRecords[idx] = fullFallbackRecord;
-        else allSyncedRecords.unshift(fullFallbackRecord);
-        applyWorkspaceFilterAndRender();
-        return true;
-      }
-    }
-
-    async function deleteYouthRecord(id) {
-      if (isCloudConnected && currentUser && db) {
-        try {
-          await deleteDoc(getAssessmentDocRef(id));
-          allSyncedRecords = allSyncedRecords.filter((r) => r.id !== id);
-          applyWorkspaceFilterAndRender();
-          return true;
-        } catch (err) {
-          showToast(`삭제 오류 (${err?.code || "error"})`, "error");
-          return false;
-        }
-      } else {
-        allSyncedRecords = allSyncedRecords.filter((r) => r.id !== id);
-        applyWorkspaceFilterAndRender();
-        return true;
-      }
-    }
-
-    function getEffectiveItemScore(item, rawScore) {
-      const val = Number(rawScore);
-      if (!val || val < 1 || val > 4) return null;
-      return item.reverse ? 5 - val : val;
-    }
-
-    function calculateRoundStats(groupKey, scoresObj) {
-      const scale = SCALES[groupKey];
-      if (!scale || !scoresObj) return null;
-      let totalSum = 0, totalCount = 0;
-      const domainStats = scale.domains.map((domain) => {
-        let dSum = 0, dCount = 0;
-        domain.items.forEach((item) => {
-          const eff = getEffectiveItemScore(item, scoresObj[item.id]);
-          if (eff !== null) { dSum += eff; dCount += 1; }
-        });
-        const avg = dCount > 0 ? dSum / dCount : null;
-        totalSum += dSum;
-        totalCount += dCount;
-        return { id: domain.id, name: domain.name, itemCount: domain.items.length, answeredCount: dCount, avg, pct: avg !== null ? avg * 25 : null };
-      });
-      if (totalCount === 0) return null;
-      const overallAvg = totalSum / totalCount;
-      return { answeredCount: totalCount, totalItems: scale.totalItems, overallAvg, overallPct: overallAvg * 25, domains: domainStats };
-    }
-
-    function getLevelDiagnosis(avg) {
-      if (avg === null || avg === undefined) return { label: "미응답", color: "text-slate-400 bg-slate-100" };
-      if (avg >= 3.25) return { label: "매우 양호 (강점)", color: "text-emerald-700 bg-emerald-50 border border-emerald-200" };
-      if (avg >= 2.75) return { label: "양호", color: "text-indigo-700 bg-indigo-50 border border-indigo-200" };
-      if (avg >= 2.25) return { label: "보통 (보완 권장)", color: "text-amber-700 bg-amber-50 border border-amber-200" };
-      return { label: "집중 지원 필요", color: "text-rose-700 bg-rose-50 border border-rose-200" };
-    }
-
-    function getRoundLabel(roundKey) {
-      return ROUNDS.find((r) => r.key === roundKey)?.label || roundKey;
-    }
-
-    function getLatestPostRoundKey(youth) {
-      if (!youth?.assessments) return null;
-      for (const k of ["post4", "post3", "post2", "post1"]) {
-        if (youth.assessments[k] && Object.keys(youth.assessments[k].scores || {}).length > 0) return k;
-      }
-      return null;
-    }
-
-    // 검사 실시일(YYYY-MM-DD)에서 검사 실시 연도(YYYY)만 추출
-    function extractYearFromDate(dateStr) {
-      if (typeof dateStr !== "string") return null;
-      const match = dateStr.match(/\b(20\d{2})\b/);
-      return match ? match[1] : null;
-    }
-
-    // 검사 실시 연도 목록 수집 (최신순)
-    function collectAvailableYears(records = youthRecords) {
-      const years = new Set();
-      const currentYear = String(new Date().getFullYear());
-      records.forEach((y) => {
-        if (y.assessments && typeof y.assessments === "object") {
-          Object.values(y.assessments).forEach((roundObj) => {
-            const rYear = extractYearFromDate(roundObj?.date);
-            if (rYear) years.add(rYear);
-          });
-        }
-      });
-      if (years.size === 0) years.add(currentYear);
-      return Array.from(years).sort((a, b) => Number(b) - Number(a));
-    }
-
-    function populateYearFilterSelect(selectId, years, preferredValue = "all") {
-      const select = document.getElementById(selectId);
-      if (!select) return;
-      const list = Array.isArray(years) && years.length > 0 ? years : [String(new Date().getFullYear())];
-      const prev = select.value || preferredValue || "all";
-      select.innerHTML = `<option value="all">전체 연도</option>`;
-      list.forEach((yr) => {
-        const opt = document.createElement("option");
-        opt.value = yr;
-        opt.textContent = `${yr}년`;
-        select.appendChild(opt);
-      });
-      select.value = prev === "all" || list.includes(prev) ? prev : "all";
-    }
-
-    // 선택한 검사 실시 연도에 해당하는 회차만 남긴 분석용 대상자 객체 생성
-    function filterYouthByYear(youth, yearFilter) {
-      if (!youth || !yearFilter || yearFilter === "all") return youth;
-      const filteredAssessments = {};
-      if (youth.assessments && typeof youth.assessments === "object") {
-        Object.entries(youth.assessments).forEach(([roundKey, roundObj]) => {
-          const rYear = extractYearFromDate(roundObj?.date);
-          if (rYear === yearFilter) filteredAssessments[roundKey] = roundObj;
-        });
-      }
-      return { ...youth, assessments: filteredAssessments };
-    }
-
-    function onRecordsUpdated(options = {}) {
-      document.getElementById("repoCountBadge").textContent = youthRecords.length;
-      populateYouthSelect("inputYouthSelect", selectedYouthId);
-      populateYouthSelect("analysisYouthSelect", document.getElementById("analysisYouthSelect").value || selectedYouthId);
-
-      const years = collectAvailableYears(youthRecords);
-      const selectedAnalysisYouth = youthRecords.find((y) => y.id === (document.getElementById("analysisYouthSelect").value || selectedYouthId));
-      const analysisYears = selectedAnalysisYouth ? collectAvailableYears([selectedAnalysisYouth]) : years;
-      populateYearFilterSelect("analysisYearFilter", analysisYears.length ? analysisYears : years, document.getElementById("analysisYearFilter")?.value || "all");
-      populateYearFilterSelect("groupYearFilter", years, document.getElementById("groupYearFilter")?.value || "all");
-
-      if (options.reloadForm || !selectedYouthId) {
-        loadYouthRoundIntoForm();
-      } else {
-        renderInputTabHeader();
-      }
-      if (activeTab === "analysis") {
-        renderAnalysisReport({ preserveOpinionIfDirty: Boolean(options.fromSnapshot) });
-      }
-      if (activeTab === "group") {
-        renderGroupComparison();
-      }
-      if (activeTab === "repository") {
-        renderRepositoryTable();
-      }
-    }
-
-    function populateYouthSelect(selectId, preferredId = "") {
-      const select = document.getElementById(selectId);
-      if (!select) return;
-      const isInputSelect = selectId === "inputYouthSelect";
-      const firstOption = isInputSelect
-        ? `<option value="">✨ 새 대상자 바로 입력</option>`
-        : `<option value="">-- 대상자 선택 --</option>`;
-      select.innerHTML = firstOption;
-      youthRecords.forEach((y) => {
-        const opt = document.createElement("option");
-        opt.value = y.id;
-        opt.textContent = `[${SCALES[y.group]?.shortTitle || y.group}] ${y.name}`;
-        select.appendChild(opt);
-      });
-      if (preferredId && youthRecords.some((y) => y.id === preferredId)) {
-        select.value = preferredId;
-      } else if (!isInputSelect && youthRecords.length > 0) {
-        select.value = youthRecords[0].id;
-      } else {
-        select.value = "";
-      }
-    }
-
-    function loadYouthRoundIntoForm() {
-      const youth = youthRecords.find((y) => y.id === selectedYouthId);
-      const quickFields = document.getElementById("quickNewYouthFields");
-      const deleteBtn = document.getElementById("btnDeleteCurrentYouth");
-
-      if (!youth) {
-        selectedYouthId = "";
-        document.getElementById("inputYouthSelect").value = "";
-        quickFields.classList.remove("hidden");
-        deleteBtn.classList.add("hidden");
-        document.getElementById("selectedYouthBanner").classList.add("hidden");
-        quickGroup = document.getElementById("quickYouthGroup").value || "15_17";
-        renderScaleDomains(quickGroup);
-        return;
-      }
-
-      quickFields.classList.add("hidden");
-      deleteBtn.classList.remove("hidden");
-      const roundData = youth.assessments?.[selectedRound] || null;
-      document.getElementById("inputAssessDate").value = roundData?.date || getTodayStr();
-      draftScores = roundData?.scores ? { ...roundData.scores } : {};
-      renderInputTabHeader();
-      renderScaleDomains(youth.group);
-    }
-
-    function renderInputTabHeader() {
-      const youth = youthRecords.find((y) => y.id === selectedYouthId);
-      const banner = document.getElementById("selectedYouthBanner");
-      if (!youth) {
-        banner.classList.add("hidden");
-        return;
-      }
-      const scale = SCALES[youth.group];
-      banner.classList.remove("hidden");
-      document.getElementById("bannerGroupBadge").textContent = scale.shortTitle;
-      document.getElementById("bannerYouthName").textContent = youth.name;
-      document.getElementById("bannerYouthMeta").textContent = `입소일: ${youth.entryDate || "-"} | 담당: ${youth.teacherName || "-"}`;
-
-      const roundsDiv = document.getElementById("bannerRoundsStatus");
-      roundsDiv.innerHTML = "";
-      ROUNDS.forEach((r) => {
-        const count = Object.keys(youth.assessments?.[r.key]?.scores || {}).length;
-        const done = count === scale.totalItems;
-        const partial = count > 0 && count < scale.totalItems;
-        const isCurrent = r.key === selectedRound;
-        const badge = document.createElement("button");
-        badge.type = "button";
-        badge.className = `px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
-          isCurrent ? "ring-2 ring-indigo-500 border-indigo-600 bg-indigo-600 text-white"
-            : done ? "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100"
-            : partial ? "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100"
-            : "bg-white border-slate-200 text-slate-400 hover:bg-slate-50"
-        }`;
-        badge.textContent = `${r.short}${done ? " ✓" : partial ? ` (${count})` : ""}`;
-        badge.addEventListener("click", () => {
-          selectedRound = r.key;
-          document.getElementById("inputRoundSelect").value = r.key;
-          loadYouthRoundIntoForm();
-        });
-        roundsDiv.appendChild(badge);
-      });
-    }
-
-    function renderScaleDomains(groupKey) {
-      const scale = SCALES[groupKey];
-      const wrapper = document.getElementById("scaleDomainsWrapper");
-      wrapper.innerHTML = "";
-
-      scale.domains.forEach((domain, dIdx) => {
-        const card = document.createElement("div");
-        card.className = "bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden";
-        const domainAnswered = domain.items.filter((it) => draftScores[it.id]).length;
-
-        const headerHtml = `
-          <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">${dIdx + 1}</span>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900">${domain.name}</h3>
-                <span class="text-xs text-slate-500">(${domain.items.length}문항)</span>
-              </div>
-              ${domain.note ? `<p class="text-xs text-amber-700 mt-1 font-medium">※ ${domain.note}</p>` : ""}
-            </div>
-            <span id="domain-prog-${domain.id}" class="text-xs font-bold px-2.5 py-1 rounded-full ${
-              domainAnswered === domain.items.length ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"
-            }">${domainAnswered} / ${domain.items.length} 완료</span>
-          </div>
-        `;
-
-        const itemsList = document.createElement("div");
-        itemsList.className = "divide-y divide-slate-100";
-
-        domain.items.forEach((item) => {
-          const row = document.createElement("div");
-          row.className = "px-4 sm:px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-slate-50/70 transition";
-          const currentScore = Number(draftScores[item.id]) || 0;
-          const metaBadges = item.type
-            ? `<span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 mr-1">${item.type}</span><span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 mr-1.5">${item.keyword}</span>`
-            : item.reverse ? `<span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 mr-1.5">역채점</span>` : "";
-
-          row.innerHTML = `
-            <div class="flex items-start gap-2.5 flex-1">
-              <span class="text-xs font-bold text-slate-400 mt-0.5 w-6 shrink-0">${item.id}.</span>
-              <div class="text-sm text-slate-800 leading-snug">${metaBadges}${item.text}</div>
-            </div>
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 self-end md:self-center" data-item-id="${item.id}" data-domain-id="${domain.id}">
-              ${[1, 2, 3, 4].map((val) => `
-                <button type="button" data-score="${val}" class="score-btn w-10 h-10 sm:w-10 sm:h-9 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-700 hover:border-indigo-400 hover:bg-indigo-50 ${currentScore === val ? "active" : ""}">${val}</button>
-              `).join("")}
-              <input type="text" inputmode="numeric" maxlength="1" placeholder="점수"
-                data-input-item-id="${item.id}" data-input-domain-id="${domain.id}" value="${currentScore || ""}"
-                class="quick-score-input w-12 h-10 sm:h-9 ml-1 rounded-xl border border-indigo-200 bg-slate-50 text-center text-sm font-bold text-indigo-700 placeholder:text-[11px] placeholder:font-normal placeholder:text-slate-400 transition" />
-            </div>
-          `;
-          itemsList.appendChild(row);
-        });
-
-        card.innerHTML = headerHtml;
-        card.appendChild(itemsList);
-        wrapper.appendChild(card);
-      });
-
-      function applyItemScore(itemId, domainId, score, groupDiv) {
-        if (score >= 1 && score <= 4) draftScores[itemId] = score;
-        else delete draftScores[itemId];
-
-        groupDiv.querySelectorAll(".score-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.score) === score));
-        const numInput = groupDiv.querySelector(".quick-score-input");
-        if (numInput && document.activeElement !== numInput) numInput.value = score >= 1 && score <= 4 ? String(score) : "";
-
-        const domain = scale.domains.find((d) => d.id === domainId);
-        const dDone = domain.items.filter((it) => draftScores[it.id]).length;
-        const dBadge = document.getElementById(`domain-prog-${domainId}`);
-        if (dBadge) {
-          dBadge.textContent = `${dDone} / ${domain.items.length} 완료`;
-          dBadge.className = `text-xs font-bold px-2.5 py-1 rounded-full ${dDone === domain.items.length ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}`;
-        }
-        updateProgressUI(Object.keys(draftScores).length, scale.totalItems);
-      }
-
-      wrapper.onclick = (e) => {
-        const btn = e.target.closest(".score-btn");
-        if (!btn) return;
-        const groupDiv = btn.parentElement;
-        applyItemScore(Number(groupDiv.dataset.itemId), groupDiv.dataset.domainId, Number(btn.dataset.score), groupDiv);
-      };
-
-      wrapper.oninput = (e) => {
-        const input = e.target.closest(".quick-score-input");
-        if (!input) return;
-        const groupDiv = input.parentElement;
-        const itemId = Number(input.dataset.inputItemId);
-        const raw = input.value.trim();
-        if (raw === "") { applyItemScore(itemId, input.dataset.inputDomainId, 0, groupDiv); return; }
-        const val = Number(raw);
-        if (val >= 1 && val <= 4) {
-          applyItemScore(itemId, input.dataset.inputDomainId, val, groupDiv);
-          const nextInput = wrapper.querySelector(`.quick-score-input[data-input-item-id="${itemId + 1}"]`);
-          if (nextInput) { nextInput.focus(); nextInput.select(); }
-        } else {
-          input.value = draftScores[itemId] ? String(draftScores[itemId]) : "";
-          showToast("1 ~ 4 사이의 숫자만 입력할 수 있습니다.", "error");
-        }
-      };
-
-      updateProgressUI(Object.keys(draftScores).length, scale.totalItems);
-    }
-
-    function updateProgressUI(done, total) {
+    function updateProgress(group) {
+      const total = SCALES[group].totalItems;
+      const done = SCALES[group].domains.flatMap((d) => d.items).filter((it) => {
+        const v = Number(draftScores[it.id]);
+        return v >= 1 && v <= 4;
+      }).length;
       document.getElementById("inputProgressText").textContent = `${done} / ${total} 문항`;
-      document.getElementById("inputProgressBar").style.width = `${total > 0 ? Math.round((done / total) * 100) : 0}%`;
+      document.getElementById("inputProgressBar").style.width = `${Math.round((done / total) * 100)}%`;
     }
 
-    async function saveCurrentAssessment(goToAnalysis = false) {
-      const assessDate = document.getElementById("inputAssessDate").value || getTodayStr();
-      let youth = youthRecords.find((y) => y.id === selectedYouthId);
+    function renderScale(group) {
+      const wrap = document.getElementById("scaleDomainsWrapper");
+      wrap.innerHTML = "";
+      SCALES[group].domains.forEach((dom) => {
+        const isReverseDomain = dom.id === "psycho";
+        const box = document.createElement("div");
+        box.className = isReverseDomain
+          ? "border border-amber-300/90 rounded-xl overflow-hidden bg-amber-50/20"
+          : "border border-slate-200 rounded-xl overflow-hidden bg-white";
+        const reverseBadge = isReverseDomain
+          ? `<span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">역채점 · 5-점수 자동 반영</span>`
+          : "";
+        const reverseNote = dom.note
+          ? `<p class="text-xs text-amber-900/90 mt-1">${dom.note}</p>`
+          : "";
+        box.innerHTML = `<div class="${isReverseDomain ? "bg-amber-50/90 border-b border-amber-200/80" : "bg-slate-50 border-b border-slate-200/70"} px-4 py-2.5 text-sm font-bold text-slate-900"><div class="flex flex-wrap items-center">${dom.name}${reverseBadge}</div>${reverseNote}</div>`;
+        dom.items.forEach((it) => {
+          const row = document.createElement("div");
+          row.className = `px-4 py-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm ${it.reverse ? "bg-amber-50/40" : "bg-white"}`;
+          const cur = Number(draftScores[it.id]) || 0;
+          const itemReverseTag = it.reverse
+            ? `<span class="mr-1.5 px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200">역채점</span>`
+            : "";
+          row.innerHTML = `<span class="text-slate-800">${it.id}. ${itemReverseTag}${it.text}</span><div class="flex gap-1 shrink-0">${[1, 2, 3, 4].map((v) => `<button type="button" data-id="${it.id}" data-v="${v}" class="score-btn w-8 h-8 rounded-lg border font-bold transition ${cur === v ? "active" : "border-slate-300 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/60"}">${v}</button>`).join("")}</div>`;
+          box.appendChild(row);
+        });
+        wrap.appendChild(box);
+      });
+      updateProgress(group);
+      wrap.onclick = (e) => {
+        const b = e.target.closest(".score-btn");
+        if (!b) return;
+        draftScores[Number(b.dataset.id)] = Number(b.dataset.v);
+        renderScale(group);
+      };
+    }
 
-      if (!youth) {
-        const quickName = document.getElementById("quickYouthName").value.trim();
-        if (!quickName) {
-          showToast("상단의 '새 대상자 성명'을 입력해 주세요.", "error");
-          document.getElementById("quickYouthName").focus();
-          return;
-        }
-        const newId = `youth_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-        youth = {
-          id: newId,
+    function collectYears() {
+      const s = new Set();
+      records.forEach((y) => Object.values(y.assessments || {}).forEach((r) => { const yr = extractYear(r?.date); if (yr) s.add(yr); }));
+      if (!s.size) s.add(String(new Date().getFullYear()));
+      return [...s].sort((a, b) => Number(b) - Number(a));
+    }
+
+    function refreshYearSelects() {
+      const yrs = collectYears();
+      ["analysisYearFilter", "groupYearFilter"].forEach((id) => {
+        const el = document.getElementById(id);
+        const prev = el.value || "all";
+        el.innerHTML = `<option value="all">전체 연도</option>` + yrs.map((y) => `<option value="${y}">${y}년</option>`).join("");
+        el.value = prev === "all" || yrs.includes(prev) ? prev : "all";
+      });
+    }
+
+    function loadSelectedYouthIntoForm() {
+      const y = records.find((r) => r.id === selectedYouthId);
+      const banner = document.getElementById("selectedYouthBanner");
+      const newFields = document.getElementById("quickNewYouthFields");
+      const delBtn = document.getElementById("btnDeleteCurrentYouth");
+      if (!y) {
+        banner.classList.add("hidden");
+        newFields.classList.remove("hidden");
+        delBtn.classList.add("hidden");
+        draftScores = {};
+        renderScale(document.getElementById("quickYouthGroup").value || "15_17");
+        return;
+      }
+      banner.classList.remove("hidden");
+      newFields.classList.add("hidden");
+      delBtn.classList.remove("hidden");
+      document.getElementById("bannerGroupBadge").textContent = SCALES[y.group]?.shortTitle || y.group;
+      document.getElementById("bannerYouthName").textContent = y.name;
+      document.getElementById("bannerYouthMeta").textContent = `입소일: ${y.entryDate || "-"} | 담당: ${y.teacherName || "-"}`;
+      const roundObj = y.assessments?.[selectedRound];
+      if (roundObj?.date) document.getElementById("inputAssessDate").value = roundObj.date;
+      draftScores = { ...(roundObj?.scores || {}) };
+      renderScale(y.group);
+    }
+
+    function refreshUI() {
+      records = allRecords.filter((r) => normWs(r.workspaceCode || DEFAULT_WORKSPACE) === workspaceCode);
+      document.getElementById("repoCountBadge").textContent = records.length;
+      refreshYearSelects();
+      const prevSel = document.getElementById("inputYouthSelect").value || selectedYouthId;
+      const prevAnal = document.getElementById("analysisYouthSelect").value;
+      const opts = records.map((y) => `<option value="${y.id}">[${SCALES[y.group]?.shortTitle || y.group}] ${y.name}</option>`).join("");
+      document.getElementById("inputYouthSelect").innerHTML = `<option value="">✨ 새 대상자 바로 입력</option>` + opts;
+      if (prevSel && records.some((r) => r.id === prevSel)) document.getElementById("inputYouthSelect").value = prevSel;
+      document.getElementById("analysisYouthSelect").innerHTML = opts || `<option value="">대상자 없음</option>`;
+      if (prevAnal && records.some((r) => r.id === prevAnal)) document.getElementById("analysisYouthSelect").value = prevAnal;
+      document.getElementById("repoTableBody").innerHTML = records.map((y) => `<tr><td class="py-2.5 px-3 font-bold">${y.name}</td><td class="py-2.5 px-3">${SCALES[y.group]?.shortTitle || y.group}</td><td class="py-2.5 px-3">${y.teacherName || "-"}</td><td class="py-2.5 px-3 text-center"><button data-del="${y.id}" type="button" class="px-2.5 py-1 rounded bg-rose-50 text-rose-700 text-xs font-bold">삭제</button></td></tr>`).join("");
+      renderAnalysis();
+      renderGroup();
+    }
+
+    function calcAvg(group, scores) {
+      const doms = SCALES[group].domains.map((d) => {
+        let sum = 0, cnt = 0;
+        d.items.forEach((it) => { const v = Number(scores?.[it.id]); if (v >= 1 && v <= 4) { sum += it.reverse ? 5 - v : v; cnt++; } });
+        return { name: d.name, pct: cnt ? (sum / cnt) * 25 : 0 };
+      });
+      return { doms, pct: doms.reduce((a, b) => a + b.pct, 0) / doms.length };
+    }
+
+    function renderAnalysis() {
+      const y = records.find((r) => r.id === document.getElementById("analysisYouthSelect").value);
+      if (!y) return;
+      const yr = document.getElementById("analysisYearFilter").value;
+      const bKey = document.getElementById("analysisBaseRound").value;
+      const cKey = document.getElementById("analysisCompareRound").value;
+      const bObj = y.assessments?.[bKey], cObj = y.assessments?.[cKey];
+      const bMatch = bObj && (yr === "all" || extractYear(bObj.date) === yr);
+      const cMatch = cObj && (yr === "all" || extractYear(cObj.date) === yr);
+      const bStat = bMatch ? calcAvg(y.group, bObj.scores) : null;
+      const cStat = cMatch ? calcAvg(y.group, cObj.scores) : null;
+      document.getElementById("analysisSummary").textContent = `${y.name} (${yr === "all" ? "전체 연도" : yr + "년"}) · 기준 ${bStat ? bStat.pct.toFixed(1) + "%" : "-"} vs 비교 ${cStat ? cStat.pct.toFixed(1) + "%" : "-"}`;
+      document.getElementById("opinionTextarea").value = y.opinion || "";
+      const labels = SCALES[y.group].domains.map((d) => d.name);
+      const ds = [];
+      if (bStat) ds.push({ label: "기준(%)", data: bStat.doms.map((d) => d.pct), borderColor: "#64748b", backgroundColor: "rgba(100,116,139,0.25)" });
+      if (cStat) ds.push({ label: "비교(%)", data: cStat.doms.map((d) => d.pct), borderColor: "#4f46e5", backgroundColor: "rgba(79,70,229,0.25)" });
+      radarChart?.destroy(); barChart?.destroy();
+      radarChart = new Chart(document.getElementById("radarChartCanvas"), { type: "radar", data: { labels, datasets: ds }, options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100 } } } });
+      barChart = new Chart(document.getElementById("barChartCanvas"), { type: "bar", data: { labels, datasets: ds }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } } });
+    }
+
+    function renderGroup() {
+      const yr = document.getElementById("groupYearFilter").value;
+      const members = records.filter((r) => r.group === activeGroup);
+      const labels = SCALES[activeGroup].domains.map((d) => d.name);
+      const preArr = labels.map((_, i) => {
+        const vals = members.map((y) => y.assessments?.pre).filter((o) => o && (yr === "all" || extractYear(o.date) === yr)).map((o) => calcAvg(activeGroup, o.scores).doms[i].pct);
+        return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+      });
+      const postArr = labels.map((_, i) => {
+        const vals = members.map((y) => ["post4", "post3", "post2", "post1"].map((k) => y.assessments?.[k]).find((o) => o && (yr === "all" || extractYear(o.date) === yr))).filter(Boolean).map((o) => calcAvg(activeGroup, o.scores).doms[i].pct);
+        return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+      });
+      groupChart?.destroy();
+      groupChart = new Chart(document.getElementById("groupCompareChartCanvas"), { type: "bar", data: { labels, datasets: [{ label: "사전(%)", data: preArr, backgroundColor: "#94a3b8" }, { label: "최근 사후(%)", data: postArr, backgroundColor: "#4f46e5" }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } } });
+    }
+
+    async function initFirebase() {
+      try {
+        const app = initializeApp(EMBEDDED_FIREBASE_CONFIG);
+        const auth = getAuth(app);
+        await signInAnonymously(auth);
+        db = getFirestore(app);
+        const colRef = collection(db, "artifacts", "uijeongbu-shelter-app", "public", "data", "youth_assessments");
+        onSnapshot(colRef, (snap) => {
+          allRecords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          isCloud = true;
+          const badge = document.getElementById("syncStatusBadge");
+          badge.className = "inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-pointer";
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>실시간 연결됨 (${workspaceCode})`;
+          refreshUI();
+        });
+      } catch (_) {
+        const badge = document.getElementById("syncStatusBadge");
+        badge.className = "inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-500"></span>임시 모드`;
+        refreshUI();
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+      document.getElementById("tab-" + b.dataset.tab).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach((x) => {
+        const active = x === b;
+        x.classList.toggle("border-indigo-600", active);
+        x.classList.toggle("text-indigo-700", active);
+        x.classList.toggle("bg-indigo-50/50", active);
+        x.classList.toggle("border-transparent", !active);
+        x.classList.toggle("text-slate-600", !active);
+      });
+      refreshUI();
+    }));
+
+    document.getElementById("quickYouthGroup").addEventListener("change", (e) => {
+      if (!selectedYouthId) renderScale(e.target.value);
+    });
+    document.getElementById("inputYouthSelect").addEventListener("change", (e) => {
+      selectedYouthId = e.target.value;
+      loadSelectedYouthIntoForm();
+    });
+    document.getElementById("inputRoundSelect").addEventListener("change", (e) => {
+      selectedRound = e.target.value;
+      if (selectedYouthId) loadSelectedYouthIntoForm();
+    });
+    document.getElementById("btnNewYouth").addEventListener("click", () => {
+      selectedYouthId = "";
+      document.getElementById("inputYouthSelect").value = "";
+      document.getElementById("quickYouthName").value = "";
+      loadSelectedYouthIntoForm();
+    });
+    document.getElementById("btnDeleteCurrentYouth").addEventListener("click", async () => {
+      if (!selectedYouthId) return;
+      if (isCloud && db) await deleteDoc(doc(db, "artifacts", "uijeongbu-shelter-app", "public", "data", "youth_assessments", selectedYouthId));
+      allRecords = allRecords.filter((r) => r.id !== selectedYouthId);
+      await pushSheets("delete", { id: selectedYouthId });
+      selectedYouthId = "";
+      refreshUI();
+      loadSelectedYouthIntoForm();
+      toast("대상자 삭제 완료");
+    });
+
+    document.getElementById("btnSaveAssessment").addEventListener("click", async () => {
+      const date = document.getElementById("inputAssessDate").value || today();
+      const teacher = document.getElementById("globalTeacherName").value.trim();
+      let y = records.find((r) => r.id === selectedYouthId);
+      if (!y) {
+        const name = document.getElementById("quickYouthName").value.trim();
+        if (!name) return toast("성명을 입력하세요.");
+        y = {
+          id: "youth_" + Date.now(),
           shelter: SHELTER_NAME,
-          workspaceCode: normalizeWorkspaceCode(workspaceCode),
-          name: quickName,
+          workspaceCode,
+          name,
           group: document.getElementById("quickYouthGroup").value,
-          entryDate: document.getElementById("quickEntryDate").value || getTodayStr(),
-          teacherName: document.getElementById("globalTeacherName").value.trim(),
-          assessments: { [selectedRound]: { date: assessDate, scores: { ...draftScores }, savedAt: Date.now() } },
+          entryDate: document.getElementById("quickEntryDate").value || today(),
+          teacherName: teacher,
+          assessments: {},
           opinion: "",
-          createdAt: Date.now(),
           updatedAt: Date.now()
         };
-        const ok = await persistYouthRecord(youth);
-        if (ok) {
-          selectedYouthId = newId;
-          document.getElementById("quickYouthName").value = "";
-          loadYouthRoundIntoForm();
-          showToast(`${youth.name} 대상자 등록 및 ${getRoundLabel(selectedRound)} 저장 완료`);
-          if (goToAnalysis) {
-            document.getElementById("analysisYouthSelect").value = newId;
-            document.getElementById("analysisBaseRound").value = "pre";
-            document.getElementById("analysisCompareRound").value = selectedRound;
-            switchTab("analysis");
-          }
-        }
-        return;
+        selectedYouthId = y.id;
       }
+      if (teacher) y.teacherName = teacher;
+      y.assessments[selectedRound] = { date, scores: { ...draftScores } };
+      y.updatedAt = Date.now();
+      if (isCloud && db) await setDoc(doc(db, "artifacts", "uijeongbu-shelter-app", "public", "data", "youth_assessments", y.id), y);
+      else { allRecords = [...allRecords.filter((r) => r.id !== y.id), y]; refreshUI(); }
+      await pushSheets("upsert", { record: y });
+      toast("저장 및 동기화 완료");
+    });
 
-      const roundPayload = { date: assessDate, scores: { ...draftScores }, savedAt: Date.now() };
-      const updated = JSON.parse(JSON.stringify(youth));
-      if (!updated.assessments || typeof updated.assessments !== "object") updated.assessments = {};
-      updated.assessments[selectedRound] = roundPayload;
+    document.getElementById("btnSaveOpinion").addEventListener("click", async () => {
+      const y = records.find((r) => r.id === document.getElementById("analysisYouthSelect").value);
+      if (!y) return;
+      y.opinion = document.getElementById("opinionTextarea").value;
+      y.updatedAt = Date.now();
+      if (isCloud && db) await setDoc(doc(db, "artifacts", "uijeongbu-shelter-app", "public", "data", "youth_assessments", y.id), y);
+      await pushSheets("upsert", { record: y });
+      toast("소견 저장 완료");
+    });
 
-      const ok = await patchYouthRecord(
-        youth.id,
-        { [`assessments.${selectedRound}`]: roundPayload, workspaceCode: normalizeWorkspaceCode(youth.workspaceCode || workspaceCode) },
-        updated
-      );
-      if (ok) {
-        showToast(`${youth.name}님의 ${getRoundLabel(selectedRound)} 저장·동기화 완료`);
-        renderInputTabHeader();
-        if (goToAnalysis) {
-          document.getElementById("analysisYouthSelect").value = youth.id;
-          if (selectedRound !== "pre") {
-            document.getElementById("analysisBaseRound").value = "pre";
-            document.getElementById("analysisCompareRound").value = selectedRound;
-          }
-          switchTab("analysis");
+    document.getElementById("repoTableBody").addEventListener("click", async (e) => {
+      const id = e.target.dataset.del;
+      if (!id) return;
+      if (isCloud && db) await deleteDoc(doc(db, "artifacts", "uijeongbu-shelter-app", "public", "data", "youth_assessments", id));
+      allRecords = allRecords.filter((r) => r.id !== id);
+      await pushSheets("delete", { id });
+      refreshUI();
+    });
+
+    document.getElementById("btnPrintReport").addEventListener("click", () => window.print());
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ workspaceCode, records }, null, 2)], { type: "application/json" }));
+      a.download = `의정부쉼터_${today()}.json`;
+      a.click();
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const list = Array.isArray(parsed) ? parsed : (parsed.records || []);
+        for (const item of list) {
+          if (!item?.id) continue;
+          const rec = { ...item, workspaceCode: normWs(item.workspaceCode || workspaceCode) };
+          if (isCloud && db) await setDoc(doc(db, "artifacts", "uijeongbu-shelter-app", "public", "data", "youth_assessments", rec.id), rec);
+          allRecords = [...allRecords.filter((r) => r.id !== rec.id), rec];
         }
+        refreshUI();
+        toast(`${list.length}건 불러오기 완료`);
+      } catch (_) { toast("JSON 파일 형식 오류"); }
+      e.target.value = "";
+    });
+
+    document.querySelectorAll(".group-btn").forEach((b) => b.addEventListener("click", () => {
+      activeGroup = b.dataset.group;
+      document.querySelectorAll(".group-btn").forEach((x) => {
+        const active = x === b;
+        x.className = `group-btn px-3 py-2 rounded-xl text-sm font-bold ${active ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700"}`;
+      });
+      renderGroup();
+    }));
+
+    ["analysisYouthSelect", "analysisYearFilter", "analysisBaseRound", "analysisCompareRound"].forEach((id) => document.getElementById(id).addEventListener("change", renderAnalysis));
+    document.getElementById("groupYearFilter").addEventListener("change", renderGroup);
+
+    const modal = document.getElementById("shareGuideModal");
+    const openModal = () => { modal.classList.remove("hidden"); modal.classList.add("flex"); };
+    document.getElementById("btnOpenShareModal").addEventListener("click", openModal);
+    document.getElementById("syncStatusBadge").addEventListener("click", openModal);
+    document.getElementById("btnCloseShareModal").addEventListener("click", () => { modal.classList.add("hidden"); modal.classList.remove("flex"); });
+    document.getElementById("btnCopyShareLink").addEventListener("click", async () => {
+      const val = document.getElementById("shareLinkInput").value;
+      try { await navigator.clipboard.writeText(val); } catch (_) {
+        const inp = document.getElementById("shareLinkInput");
+        inp.select();
+        document.execCommand("copy");
       }
-    }
-
-    function renderAnalysisReport(options = {}) {
-      const youthId = document.getElementById("analysisYouthSelect").value;
-      const rawYouth = youthRecords.find((y) => y.id === youthId);
-      if (!rawYouth) {
-        document.getElementById("analysisEmptyState").classList.remove("hidden");
-        document.getElementById("analysisReportArea").classList.add("hidden");
-        return;
-      }
-
-      const youthYears = collectAvailableYears([rawYouth]);
-      const prevYearFilter = document.getElementById("analysisYearFilter").value || "all";
-      populateYearFilterSelect("analysisYearFilter", youthYears, prevYearFilter);
-      const yearFilter = document.getElementById("analysisYearFilter").value || "all";
-      const youth = filterYouthByYear(rawYouth, yearFilter);
-
-      document.getElementById("analysisEmptyState").classList.add("hidden");
-      document.getElementById("analysisReportArea").classList.remove("hidden");
-
-      const scale = SCALES[youth.group];
-      const baseKey = document.getElementById("analysisBaseRound").value;
-      const compKey = document.getElementById("analysisCompareRound").value;
-      const baseObj = youth.assessments?.[baseKey] || null;
-      const compObj = youth.assessments?.[compKey] || null;
-      const baseStats = baseObj ? calculateRoundStats(youth.group, baseObj.scores) : null;
-      const compStats = compObj ? calculateRoundStats(youth.group, compObj.scores) : null;
-
-      const yearLabel = yearFilter === "all" ? "전체 연도" : `${yearFilter}년`;
-      document.getElementById("printGeneratedDate").textContent = `출력일: ${getTodayStr()}`;
-      document.getElementById("printScaleTitle").textContent = `척도구분: ${scale.title} (${yearLabel})`;
-      document.getElementById("repGroupBadge").textContent = scale.shortTitle;
-      document.getElementById("repYouthName").textContent = youth.name;
-      document.getElementById("repEntryDate").textContent = `입소일: ${youth.entryDate || "미기재"}`;
-      document.getElementById("repTeacher").textContent = `담당자: ${youth.teacherName || "미기재"}`;
-      document.getElementById("repCompareLabel").textContent = `실시연도: ${yearLabel} · 비교: ${getRoundLabel(baseKey)} vs ${getRoundLabel(compKey)}`;
-      document.getElementById("printSignerName").textContent = document.getElementById("globalTeacherName").value.trim() || youth.teacherName || "담당 선생님";
-
-      document.getElementById("kpiBaseTitle").textContent = `${getRoundLabel(baseKey)} 평균`;
-      document.getElementById("kpiBaseAvg").textContent = baseStats ? `${baseStats.overallAvg.toFixed(2)}점` : "미입력";
-      document.getElementById("kpiBasePct").textContent = baseStats ? `(${baseStats.overallPct.toFixed(1)}%)` : "";
-      document.getElementById("kpiBaseDate").textContent = `검사일: ${baseObj?.date || "-"}`;
-
-      document.getElementById("kpiCompTitle").textContent = `${getRoundLabel(compKey)} 평균`;
-      document.getElementById("kpiCompAvg").textContent = compStats ? `${compStats.overallAvg.toFixed(2)}점` : "미입력";
-      document.getElementById("kpiCompPct").textContent = compStats ? `(${compStats.overallPct.toFixed(1)}%)` : "";
-      document.getElementById("kpiCompDate").textContent = `검사일: ${compObj?.date || "-"}`;
-
-      if (baseStats && compStats && baseKey !== compKey) {
-        const diffAvg = compStats.overallAvg - baseStats.overallAvg;
-        const diffPct = compStats.overallPct - baseStats.overallPct;
-        const sign = diffAvg > 0 ? "+" : "";
-        document.getElementById("kpiDiffAvg").textContent = `${sign}${diffAvg.toFixed(2)}점`;
-        document.getElementById("kpiDiffPct").textContent = `(${sign}${diffPct.toFixed(1)}%p)`;
-        document.getElementById("kpiDiffAvg").className = `text-2xl font-bold ${diffAvg >= 0 ? "text-emerald-700" : "text-rose-600"}`;
-      } else {
-        document.getElementById("kpiDiffAvg").textContent = "-";
-        document.getElementById("kpiDiffPct").textContent = "(비교 데이터 부족)";
-        document.getElementById("kpiDiffAvg").className = "text-2xl font-bold text-slate-400";
-      }
-
-      const targetStats = compStats || baseStats;
-      if (targetStats) {
-        const weak = targetStats.domains.filter((d) => d.avg !== null && d.avg < 2.5).sort((a, b) => a.avg - b.avg).map((d) => d.name);
-        document.getElementById("kpiWeakDomains").textContent = weak.length > 0 ? weak.join(", ") : "전 영역 보통(2.5점) 이상 양호";
-      } else {
-        document.getElementById("kpiWeakDomains").textContent = "검사 데이터 없음";
-      }
-
-      document.getElementById("tblBaseCol").textContent = `${ROUNDS.find((r) => r.key === baseKey)?.short || "사전"} 평균(환산%)`;
-      document.getElementById("tblCompCol").textContent = `${ROUNDS.find((r) => r.key === compKey)?.short || "사후"} 평균(환산%)`;
-
-      const tbody = document.getElementById("domainCompareTableBody");
-      tbody.innerHTML = "";
-      scale.domains.forEach((domain, idx) => {
-        const bVal = baseStats?.domains[idx]?.avg;
-        const cVal = compStats?.domains[idx]?.avg;
-        const diff = bVal != null && cVal != null && baseKey !== compKey ? cVal - bVal : null;
-        const diag = getLevelDiagnosis(cVal ?? bVal);
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="py-2.5 px-3 font-bold text-slate-800">${domain.name}</td>
-          <td class="py-2.5 px-2 text-center text-slate-500">${domain.items.length}</td>
-          <td class="py-2.5 px-3 text-center text-slate-700">${bVal != null ? `${bVal.toFixed(2)} <span class="text-xs text-slate-400">(${(bVal * 25).toFixed(1)}%)</span>` : "-"}</td>
-          <td class="py-2.5 px-3 text-center font-semibold text-indigo-800">${cVal != null ? `${cVal.toFixed(2)} <span class="text-xs text-indigo-500">(${(cVal * 25).toFixed(1)}%)</span>` : "-"}</td>
-          <td class="py-2.5 px-3 text-center font-bold ${diff === null ? "text-slate-400" : diff > 0 ? "text-emerald-600" : diff < 0 ? "text-rose-600" : "text-slate-500"}">
-            ${diff === null ? "-" : `${diff > 0 ? "+" : ""}${diff.toFixed(2)} (${diff > 0 ? "+" : ""}${(diff * 25).toFixed(1)}%p)`}
-          </td>
-          <td class="py-2.5 px-3"><span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold ${diag.color}">${diag.label}</span></td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      renderIndividualCharts(scale, baseStats, compStats, baseKey, compKey, youth);
-
-      const remoteOpinion = youth.opinion || "";
-      const opinionEl = document.getElementById("opinionTextarea");
-      const shouldPreserveDraft = Boolean(options.preserveOpinionIfDirty) && youth.id === lastLoadedOpinionYouthId && (opinionDirty || document.activeElement === opinionEl);
-      if (!shouldPreserveDraft) {
-        opinionEl.value = remoteOpinion;
-        syncOpinionPrintBox(remoteOpinion);
-        opinionDirty = false;
-        lastLoadedOpinionYouthId = youth.id;
-      }
-      lastKnownRemoteOpinion = remoteOpinion;
-      renderItemCompareTable(scale, baseObj?.scores || {}, compObj?.scores || {}, baseKey !== compKey);
-    }
-
-    function syncOpinionPrintBox(text) {
-      document.getElementById("opinionPrintBox").textContent = text.trim() || "작성된 종합 소견이 없습니다.";
-    }
-
-    function generateAutoOpinionText() {
-      const youth = youthRecords.find((y) => y.id === document.getElementById("analysisYouthSelect").value);
-      if (!youth) return;
-      const scale = SCALES[youth.group];
-      const baseKey = document.getElementById("analysisBaseRound").value;
-      const compKey = document.getElementById("analysisCompareRound").value;
-      const baseStats = youth.assessments?.[baseKey] ? calculateRoundStats(youth.group, youth.assessments[baseKey].scores) : null;
-      const compStats = youth.assessments?.[compKey] ? calculateRoundStats(youth.group, youth.assessments[compKey].scores) : null;
-      if (!baseStats && !compStats) { showToast("검사 점수가 없습니다.", "error"); return; }
-
-      const target = compStats || baseStats;
-      const sorted = [...target.domains].filter((d) => d.avg !== null).sort((a, b) => b.avg - a.avg);
-      const top2 = sorted.slice(0, 2).map((d) => `${d.name}(${d.pct.toFixed(1)}%)`);
-      const bottom2 = sorted.slice(-2).reverse().map((d) => `${d.name}(${d.pct.toFixed(1)}%)`);
-      const lines = [
-        `[종합 진단]`,
-        `${youth.name} 청소년(${scale.shortTitle})의 전체 자립준비도는 평균 ${target.overallAvg.toFixed(2)}점(환산 ${target.overallPct.toFixed(1)}%)입니다. 강점 영역은 ${top2.join(", ")}, 집중 지원 영역은 ${bottom2.join(", ")}입니다.`
-      ];
-      if (baseStats && compStats && baseKey !== compKey) {
-        const diffPct = compStats.overallPct - baseStats.overallPct;
-        lines.push("", `[사후 변화 종합 소견]`, `${getRoundLabel(baseKey)} 대비 ${getRoundLabel(compKey)} 변화량은 ${diffPct >= 0 ? "+" : ""}${diffPct.toFixed(1)}%p입니다.`);
-      }
-      const finalStr = lines.join("\n");
-      document.getElementById("opinionTextarea").value = finalStr;
-      syncOpinionPrintBox(finalStr);
-      opinionDirty = true;
-    }
-
-    function renderIndividualCharts(scale, baseStats, compStats, baseKey, compKey, youth) {
-      const labels = scale.domains.map((d) => d.name);
-      const datasets = [];
-      if (baseStats) datasets.push({ label: `${ROUNDS.find((r) => r.key === baseKey)?.short || "사전"} (%)`, data: scale.domains.map((_, i) => Number((baseStats.domains[i]?.pct || 0).toFixed(1))), backgroundColor: "rgba(148, 163, 184, 0.28)", borderColor: "rgba(100, 116, 139, 1)", borderWidth: 2 });
-      if (compStats && baseKey !== compKey) datasets.push({ label: `${ROUNDS.find((r) => r.key === compKey)?.short || "사후"} (%)`, data: scale.domains.map((_, i) => Number((compStats.domains[i]?.pct || 0).toFixed(1))), backgroundColor: "rgba(79, 70, 229, 0.25)", borderColor: "rgba(79, 70, 229, 1)", borderWidth: 2.5 });
-
-      if (radarChart) radarChart.destroy();
-      radarChart = new Chart(document.getElementById("radarChartCanvas").getContext("2d"), {
-        type: "radar", data: { labels, datasets },
-        options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100, ticks: { stepSize: 25 } } }, plugins: { legend: { position: "bottom" } } }
-      });
-
-      if (barChart) barChart.destroy();
-      barChart = new Chart(document.getElementById("barChartCanvas").getContext("2d"), {
-        type: "bar",
-        data: { labels, datasets: datasets.map((ds, idx) => ({ ...ds, backgroundColor: idx === 0 && baseStats ? "rgba(148, 163, 184, 0.75)" : "rgba(79, 70, 229, 0.85)", borderRadius: 6 })) },
-        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100, ticks: { stepSize: 25 } } }, plugins: { legend: { position: "bottom" } } }
-      });
-
-      const completedRounds = ROUNDS.map((r) => {
-        const st = youth.assessments?.[r.key] ? calculateRoundStats(youth.group, youth.assessments[r.key].scores) : null;
-        return st ? { label: `${r.short} (${youth.assessments[r.key].date || ""})`, pct: Number(st.overallPct.toFixed(1)) } : null;
-      }).filter(Boolean);
-
-      const trendCard = document.getElementById("trendChartCard");
-      if (completedRounds.length >= 2) {
-        trendCard.classList.remove("hidden");
-        if (trendChart) trendChart.destroy();
-        trendChart = new Chart(document.getElementById("trendChartCanvas").getContext("2d"), {
-          type: "line",
-          data: { labels: completedRounds.map((c) => c.label), datasets: [{ label: "전체 환산점수 (%)", data: completedRounds.map((c) => c.pct), borderColor: "#10b981", backgroundColor: "rgba(16, 185, 129, 0.15)", borderWidth: 3, tension: 0.25, fill: true }] },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } }, plugins: { legend: { display: false } } }
-        });
-      } else {
-        trendCard.classList.add("hidden");
-      }
-    }
-
-    function renderItemCompareTable(scale, baseScores, compScores, isCompareMode) {
-      const tbody = document.getElementById("itemCompareTableBody");
-      tbody.innerHTML = "";
-      scale.domains.forEach((domain) => {
-        domain.items.forEach((item) => {
-          const bRaw = baseScores[item.id] ? Number(baseScores[item.id]) : null;
-          const cRaw = compScores[item.id] ? Number(compScores[item.id]) : null;
-          const bEff = bRaw ? getEffectiveItemScore(item, bRaw) : null;
-          const cEff = cRaw ? getEffectiveItemScore(item, cRaw) : null;
-          const diff = isCompareMode && bEff !== null && cEff !== null ? cEff - bEff : null;
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td class="py-1.5 px-2 text-center font-semibold text-slate-500">${item.id}</td>
-            <td class="py-1.5 px-2 font-semibold text-slate-700">${domain.name}</td>
-            <td class="py-1.5 px-2 text-slate-700">${item.reverse ? '<span class="text-amber-700 font-bold">[역]</span> ' : ""}${item.text}</td>
-            <td class="py-1.5 px-2 text-center text-slate-600">${bRaw ?? "-"}</td>
-            <td class="py-1.5 px-2 text-center font-bold text-indigo-700">${cRaw ?? "-"}</td>
-            <td class="py-1.5 px-2 text-center font-bold ${diff === null ? "text-slate-300" : diff > 0 ? "text-emerald-600" : diff < 0 ? "text-rose-600" : "text-slate-400"}">${diff === null ? "-" : diff > 0 ? `+${diff}` : diff}</td>
-          `;
-          tbody.appendChild(tr);
-        });
-      });
-    }
-
-    function renderGroupComparison() {
-      const scale = SCALES[activeGroupFilter];
-      const yearFilter = document.getElementById("groupYearFilter")?.value || "all";
-      const members = youthRecords
-        .filter((y) => y.group === activeGroupFilter)
-        .map((y) => filterYouthByYear(y, yearFilter))
-        .filter((y) => yearFilter === "all" || Object.keys(y.assessments || {}).length > 0);
-
-      let preCompleted = 0, postCompleted = 0, overallPreSum = 0, overallPostSum = 0;
-      const preDomainSums = scale.domains.map(() => ({ sum: 0, count: 0 }));
-      const postDomainSums = scale.domains.map(() => ({ sum: 0, count: 0 }));
-
-      members.forEach((y) => {
-        const preStats = y.assessments?.pre ? calculateRoundStats(activeGroupFilter, y.assessments.pre.scores) : null;
-        if (preStats) {
-          preCompleted++; overallPreSum += preStats.overallPct;
-          preStats.domains.forEach((d, idx) => { if (d.pct !== null) { preDomainSums[idx].sum += d.pct; preDomainSums[idx].count++; } });
-        }
-        const latestPostKey = getLatestPostRoundKey(y);
-        const postStats = latestPostKey ? calculateRoundStats(activeGroupFilter, y.assessments[latestPostKey].scores) : null;
-        if (postStats) {
-          postCompleted++; overallPostSum += postStats.overallPct;
-          postStats.domains.forEach((d, idx) => { if (d.pct !== null) { postDomainSums[idx].sum += d.pct; postDomainSums[idx].count++; } });
-        }
-      });
-
-      document.getElementById("grpTotalCount").textContent = `${members.length}명`;
-      document.getElementById("grpPrePostCount").textContent = `사전 완료 ${preCompleted}명 / 최근 사후 완료 ${postCompleted}명`;
-      const preMean = preCompleted > 0 ? overallPreSum / preCompleted : null;
-      const postMean = postCompleted > 0 ? overallPostSum / postCompleted : null;
-      document.getElementById("grpPreAvg").textContent = preMean !== null ? `${preMean.toFixed(1)}%` : "-";
-      document.getElementById("grpPostAvg").textContent = postMean !== null ? `${postMean.toFixed(1)}%` : "-";
-      document.getElementById("grpDiffText").textContent = preMean !== null && postMean !== null
-        ? `사전 대비 변화: ${(postMean - preMean) >= 0 ? "+" : ""}${(postMean - preMean).toFixed(1)}%p`
-        : "사전·사후 데이터 축적 시 자동 비교";
-
-      const labels = scale.domains.map((d) => d.name);
-      const preAvgs = preDomainSums.map((s) => (s.count > 0 ? Number((s.sum / s.count).toFixed(1)) : 0));
-      const postAvgs = postDomainSums.map((s) => (s.count > 0 ? Number((s.sum / s.count).toFixed(1)) : 0));
-
-      if (groupChart) groupChart.destroy();
-      groupChart = new Chart(document.getElementById("groupCompareChartCanvas").getContext("2d"), {
-        type: "bar",
-        data: { labels, datasets: [
-          { label: "사전검사 집단 평균 (%)", data: preAvgs, backgroundColor: "rgba(148, 163, 184, 0.75)", borderRadius: 6 },
-          { label: "최근 사후검사 집단 평균 (%)", data: postAvgs, backgroundColor: "rgba(79, 70, 229, 0.85)", borderRadius: 6 }
-        ] },
-        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } }, plugins: { legend: { position: "bottom" } } }
-      });
-
-      const tbody = document.getElementById("groupCompareTableBody");
-      tbody.innerHTML = "";
-      scale.domains.forEach((dom, i) => {
-        const p1 = preDomainSums[i].count > 0 ? preDomainSums[i].sum / preDomainSums[i].count : null;
-        const p2 = postDomainSums[i].count > 0 ? postDomainSums[i].sum / postDomainSums[i].count : null;
-        const diff = p1 !== null && p2 !== null ? p2 - p1 : null;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="py-2.5 px-3 font-bold text-slate-800">${dom.name}</td>
-          <td class="py-2.5 px-3 text-center text-slate-700">${p1 !== null ? `${(p1 / 25).toFixed(2)}점 (${p1.toFixed(1)}%)` : "-"}</td>
-          <td class="py-2.5 px-3 text-center font-semibold text-indigo-800">${p2 !== null ? `${(p2 / 25).toFixed(2)}점 (${p2.toFixed(1)}%)` : "-"}</td>
-          <td class="py-2.5 px-3 text-center font-bold ${diff === null ? "text-slate-400" : diff >= 0 ? "text-emerald-600" : "text-rose-600"}">${diff === null ? "-" : `${diff > 0 ? "+" : ""}${diff.toFixed(1)}%p`}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function renderRepositoryTable() {
-      const search = document.getElementById("repoSearchInput").value.trim().toLowerCase();
-      const groupFilter = document.getElementById("repoGroupFilter").value;
-      const filtered = youthRecords.filter((y) => {
-        if (groupFilter !== "all" && y.group !== groupFilter) return false;
-        if (search && !`${y.name} ${y.teacherName || ""} ${y.lastEditedBy || ""}`.toLowerCase().includes(search)) return false;
-        return true;
-      });
-      const tbody = document.getElementById("repoTableBody");
-      const emptyMsg = document.getElementById("repoEmptyMessage");
-      tbody.innerHTML = "";
-      if (filtered.length === 0) { emptyMsg.classList.remove("hidden"); return; }
-      emptyMsg.classList.add("hidden");
-
-      filtered.forEach((y) => {
-        const scale = SCALES[y.group];
-        const updatedStr = y.updatedAt ? new Date(y.updatedAt).toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) : "-";
-        const roundBadges = ROUNDS.map((r) => {
-          const cnt = Object.keys(y.assessments?.[r.key]?.scores || {}).length;
-          if (cnt === scale.totalItems) return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">${r.short} ✓</span>`;
-          if (cnt > 0) return `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">${r.short} (${cnt}/${scale.totalItems})</span>`;
-          return `<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-400">${r.short}</span>`;
-        }).join(" ");
-
-        const tr = document.createElement("tr");
-        tr.className = "hover:bg-slate-50/80 transition";
-        tr.innerHTML = `
-          <td class="py-3 px-3"><div class="font-bold text-slate-900">${y.name}</div><span class="inline-block mt-0.5 px-2 py-0.5 rounded text-[11px] font-semibold ${y.group === "15_17" ? "bg-sky-50 text-sky-700" : "bg-violet-50 text-violet-700"}">${scale.shortTitle}</span></td>
-          <td class="py-3 px-3 text-xs text-slate-600"><div>입소: ${y.entryDate || "-"}</div><div class="mt-0.5">담당: <span class="font-semibold text-slate-800">${y.teacherName || "-"}</span></div></td>
-          <td class="py-3 px-3"><div class="flex flex-wrap gap-1">${roundBadges}</div></td>
-          <td class="py-3 px-3 text-xs text-slate-500"><div>${updatedStr}</div><div class="text-[11px] text-slate-400">작성: ${y.lastEditedBy || "-"}</div></td>
-          <td class="py-3 px-3"><div class="flex items-center justify-center gap-1.5 flex-wrap">
-            <button data-action="edit" data-id="${y.id}" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">척도 입력</button>
-            <button data-action="analyze" data-id="${y.id}" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition">분석/인쇄</button>
-            <button data-action="delete" data-id="${y.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">삭제</button>
-          </div></td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function switchTab(tabName) {
-      activeTab = tabName;
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
-      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        const isCurrent = btn.dataset.tab === tabName;
-        btn.className = isCurrent
-          ? "tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-indigo-600 text-indigo-700 bg-indigo-50/50 transition flex items-center gap-1.5"
-          : "tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition flex items-center gap-1.5";
-      });
-      const years = collectAvailableYears(youthRecords);
-      populateYearFilterSelect("analysisYearFilter", years, document.getElementById("analysisYearFilter")?.value || "all");
-      populateYearFilterSelect("groupYearFilter", years, document.getElementById("groupYearFilter")?.value || "all");
-      if (tabName === "analysis") renderAnalysisReport();
-      if (tabName === "group") renderGroupComparison();
-      if (tabName === "repository") renderRepositoryTable();
-    }
-
-    function bindEvents() {
-      document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-
-      document.getElementById("btnNewYouth").addEventListener("click", () => {
-        selectedYouthId = ""; selectedRound = "pre"; draftScores = {};
-        document.getElementById("inputYouthSelect").value = "";
-        document.getElementById("inputRoundSelect").value = "pre";
-        document.getElementById("quickYouthName").value = "";
-        document.getElementById("quickEntryDate").value = getTodayStr();
-        loadYouthRoundIntoForm();
-        showToast("새 대상자 바로 입력 모드입니다.", "info");
-      });
-
-      document.getElementById("quickYouthGroup").addEventListener("change", (e) => {
-        quickGroup = e.target.value; draftScores = {}; renderScaleDomains(quickGroup);
-      });
-
-      const openNewModal = () => {
-        document.getElementById("modalYouthName").value = "";
-        document.getElementById("modalEntryDate").value = getTodayStr();
-        document.getElementById("modalTeacherName").value = document.getElementById("globalTeacherName").value.trim();
-        document.getElementById("newYouthModal").classList.remove("hidden");
-        document.getElementById("newYouthModal").classList.add("flex");
-      };
-      const closeNewModal = () => {
-        document.getElementById("newYouthModal").classList.add("hidden");
-        document.getElementById("newYouthModal").classList.remove("flex");
-      };
-
-      document.getElementById("btnRepoNewYouth").addEventListener("click", openNewModal);
-      document.getElementById("btnCloseNewModal").addEventListener("click", closeNewModal);
-      document.getElementById("btnCancelNewModal").addEventListener("click", closeNewModal);
-
-      document.getElementById("btnConfirmNewYouth").addEventListener("click", async () => {
-        const name = document.getElementById("modalYouthName").value.trim();
-        if (!name) { showToast("대상자 성명을 입력해 주세요.", "error"); return; }
-        const newId = `youth_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-        const record = {
-          id: newId, shelter: SHELTER_NAME, workspaceCode: normalizeWorkspaceCode(workspaceCode),
-          name, group: document.getElementById("modalYouthGroup").value,
-          entryDate: document.getElementById("modalEntryDate").value,
-          teacherName: document.getElementById("modalTeacherName").value.trim() || document.getElementById("globalTeacherName").value.trim(),
-          assessments: {}, opinion: "", createdAt: Date.now(), updatedAt: Date.now()
-        };
-        closeNewModal();
-        if (await persistYouthRecord(record)) {
-          selectedYouthId = newId; selectedRound = "pre";
-          switchTab("input"); loadYouthRoundIntoForm();
-          showToast(`${name} 대상자가 등록되었습니다.`);
-        }
-      });
-
-      const openDeleteModal = (id) => {
-        const youth = youthRecords.find((y) => y.id === id);
-        if (!youth) return;
-        pendingDeleteId = id;
-        document.getElementById("deleteConfirmDesc").textContent = `[${SCALES[youth.group].shortTitle}] ${youth.name} 대상자의 모든 기록이 영구 삭제됩니다.`;
-        document.getElementById("deleteConfirmModal").classList.remove("hidden");
-        document.getElementById("deleteConfirmModal").classList.add("flex");
-      };
-      const closeDeleteModal = () => {
-        pendingDeleteId = null;
-        document.getElementById("deleteConfirmModal").classList.add("hidden");
-        document.getElementById("deleteConfirmModal").classList.remove("flex");
-      };
-
-      document.getElementById("btnDeleteCurrentYouth").addEventListener("click", () => { if (selectedYouthId) openDeleteModal(selectedYouthId); });
-      document.getElementById("btnCancelDelete").addEventListener("click", closeDeleteModal);
-      document.getElementById("btnExecuteDelete").addEventListener("click", async () => {
-        if (!pendingDeleteId) return;
-        const targetId = pendingDeleteId;
-        closeDeleteModal();
-        if (await deleteYouthRecord(targetId)) {
-          if (selectedYouthId === targetId) { selectedYouthId = ""; loadYouthRoundIntoForm(); }
-          showToast("대상자 자료가 삭제되었습니다.");
-        }
-      });
-
-      document.getElementById("inputYouthSelect").addEventListener("change", (e) => {
-        selectedYouthId = e.target.value;
-        if (!selectedYouthId) draftScores = {};
-        loadYouthRoundIntoForm();
-      });
-      document.getElementById("inputRoundSelect").addEventListener("change", (e) => {
-        selectedRound = e.target.value;
-        loadYouthRoundIntoForm();
-      });
-      document.getElementById("btnSaveAssessment").addEventListener("click", () => saveCurrentAssessment(false));
-      document.getElementById("btnSaveAssessmentBottom").addEventListener("click", () => saveCurrentAssessment(false));
-      document.getElementById("btnGoToAnalysis").addEventListener("click", () => saveCurrentAssessment(true));
-
-      document.getElementById("analysisYouthSelect").addEventListener("change", () => {
-        opinionDirty = false;
-        lastLoadedOpinionYouthId = "";
-        const selected = youthRecords.find((y) => y.id === document.getElementById("analysisYouthSelect").value);
-        populateYearFilterSelect("analysisYearFilter", selected ? collectAvailableYears([selected]) : collectAvailableYears(youthRecords), "all");
-        renderAnalysisReport();
-      });
-      document.getElementById("analysisYearFilter").addEventListener("change", () => renderAnalysisReport({ preserveOpinionIfDirty: true }));
-      document.getElementById("analysisBaseRound").addEventListener("change", () => renderAnalysisReport({ preserveOpinionIfDirty: true }));
-      document.getElementById("analysisCompareRound").addEventListener("change", () => renderAnalysisReport({ preserveOpinionIfDirty: true }));
-      document.getElementById("btnAutoGenerateOpinion").addEventListener("click", generateAutoOpinionText);
-      document.getElementById("opinionTextarea").addEventListener("input", (e) => { opinionDirty = true; syncOpinionPrintBox(e.target.value); });
-
-      document.getElementById("btnSaveOpinion").addEventListener("click", async () => {
-        const youth = youthRecords.find((y) => y.id === document.getElementById("analysisYouthSelect").value);
-        if (!youth) { showToast("대상자를 선택해 주세요.", "error"); return; }
-        const nextOpinion = document.getElementById("opinionTextarea").value;
-        const updated = JSON.parse(JSON.stringify(youth));
-        updated.opinion = nextOpinion;
-        syncOpinionPrintBox(nextOpinion);
-        if (await patchYouthRecord(youth.id, { opinion: nextOpinion, workspaceCode: normalizeWorkspaceCode(youth.workspaceCode || workspaceCode) }, updated)) {
-          opinionDirty = false; lastKnownRemoteOpinion = nextOpinion;
-          showToast(`${youth.name}님의 종합 소견이 저장·동기화되었습니다.`);
-        }
-      });
-
-      const shareModal = document.getElementById("shareGuideModal");
-      const updateShareLinkInput = () => {
-        const ws = normalizeWorkspaceCode(workspaceCode);
-        const href = window.location.href || "";
-        const isPublic = /^https?:\/\//i.test(href) && !href.includes("about:srcdoc") && !href.startsWith("blob:") && !href.includes("usercontent.goog");
-        const input = document.getElementById("shareLinkInput");
-        const badge = document.getElementById("shareLinkStatusBadge");
-        const hint = document.getElementById("shareLinkHint");
-        if (isPublic) {
-          const u = new URL(href);
-          u.searchParams.set("ws", ws);
-          input.value = u.toString();
-          badge.textContent = "웹 링크 준비됨";
-          badge.className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
-          hint.textContent = "이 링크를 복사해 선생님들께 보내면 같은 Workspace 방으로 바로 접속됩니다.";
-        } else {
-          input.value = `https://msru88.github.io/UYS-independence/?ws=${encodeURIComponent(ws)}`;
-          badge.textContent = "GitHub Pages 링크";
-          badge.className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800";
-          hint.textContent = "GitHub Pages에 index.html을 올린 뒤 이 주소를 공유하세요.";
-        }
-      };
-
-      const openShareModal = () => {
-        updateShareLinkInput();
-        document.getElementById("workspaceCodeInput").value = workspaceCode;
-        document.getElementById("workspaceActiveBadge").textContent = workspaceCode;
-        const cfgInput = document.getElementById("customFirebaseConfigInput");
-        if (cfgInput && !cfgInput.value.trim()) {
-          cfgInput.value = JSON.stringify(runtimeFirebaseConfig || EMBEDDED_FIREBASE_CONFIG, null, 2);
-        }
-        renderSyncDiagnostics();
-        shareModal.classList.remove("hidden"); shareModal.classList.add("flex");
-      };
-      const closeShareModal = () => { shareModal.classList.add("hidden"); shareModal.classList.remove("flex"); };
-
-      document.getElementById("btnOpenShareModal").addEventListener("click", openShareModal);
-      document.getElementById("syncStatusBadge").addEventListener("click", openShareModal);
-      document.getElementById("btnCloseShareModal").addEventListener("click", closeShareModal);
-      document.getElementById("btnCloseShareModalBottom").addEventListener("click", closeShareModal);
-      shareModal.addEventListener("click", (e) => { if (e.target === shareModal) closeShareModal(); });
-
-      document.getElementById("btnCopyShareLink").addEventListener("click", async () => {
-        const val = document.getElementById("shareLinkInput").value;
-        try { await navigator.clipboard.writeText(val); showToast("공유 링크가 복사되었습니다."); }
-        catch (_) { showToast("링크를 직접 선택해 복사해 주세요.", "info"); }
-      });
-
-      document.getElementById("btnRunSyncCheck").addEventListener("click", async () => {
-        showToast("동기화 상태를 다시 점검하고 있습니다...", "info");
-        await initSyncEngine({ forceRetry: true });
-      });
-
-      document.getElementById("btnConnectCustomDbConfig").addEventListener("click", async () => {
-        try {
-          const parsed = JSON.parse(document.getElementById("customFirebaseConfigInput").value.trim());
-          if (!parsed?.apiKey || !parsed?.projectId) { showToast("apiKey와 projectId가 필요합니다.", "error"); return; }
-          runtimeFirebaseConfig = parsed;
-          await initSyncEngine({ forceRetry: true, reinitApp: true });
-          showToast("DB 연결을 시도했습니다.");
-        } catch (_) { showToast("JSON 형식이 올바르지 않습니다.", "error"); }
-      });
-
-      document.getElementById("btnClearCustomDbConfig").addEventListener("click", async () => {
-        runtimeFirebaseConfig = null;
-        document.getElementById("customFirebaseConfigInput").value = JSON.stringify(EMBEDDED_FIREBASE_CONFIG, null, 2);
-        await initSyncEngine({ forceRetry: true, reinitApp: true });
-        showToast("내장 Firebase 설정으로 복원했습니다.", "info");
-      });
-
-      document.getElementById("btnApplyWorkspaceCode").addEventListener("click", async () => {
-        workspaceCode = normalizeWorkspaceCode(document.getElementById("workspaceCodeInput").value.trim() || DEFAULT_WORKSPACE);
-        document.getElementById("workspaceActiveBadge").textContent = workspaceCode;
-        updateShareLinkInput();
-        if (isCloudConnected) applyWorkspaceFilterAndRender({ reloadForm: true });
-        else await initSyncEngine({ forceRetry: true });
-        showToast(`Workspace '${workspaceCode}' 방으로 전환했습니다.`, "info");
-      });
-
-      document.getElementById("btnPrintReport").addEventListener("click", () => {
-        syncOpinionPrintBox(document.getElementById("opinionTextarea").value);
-        const includeItems = document.getElementById("chkIncludeItemsInPrint").checked;
-        const itemSection = document.getElementById("itemBreakdownSection");
-        if (includeItems) { itemSection.classList.remove("no-print"); itemSection.classList.add("print-break-before"); document.getElementById("itemBreakdownWrapper").classList.remove("hidden"); }
-        else { itemSection.classList.add("no-print"); itemSection.classList.remove("print-break-before"); }
-        window.print();
-      });
-
-      document.getElementById("btnToggleItemTable").addEventListener("click", () => document.getElementById("itemBreakdownWrapper").classList.toggle("hidden"));
-      document.getElementById("groupYearFilter").addEventListener("change", renderGroupComparison);
-      document.querySelectorAll(".group-toggle-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeGroupFilter = btn.dataset.groupFilter;
-          document.querySelectorAll(".group-toggle-btn").forEach((b) => {
-            b.className = b.dataset.groupFilter === activeGroupFilter
-              ? "group-toggle-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-700 shadow-sm transition"
-              : "group-toggle-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition";
-          });
-          renderGroupComparison();
-        });
-      });
-
-      document.getElementById("repoSearchInput").addEventListener("input", renderRepositoryTable);
-      document.getElementById("repoGroupFilter").addEventListener("change", renderRepositoryTable);
-
-      document.getElementById("btnExportJson").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify({ shelter: SHELTER_NAME, workspaceCode, exportedAt: new Date().toISOString(), records: youthRecords }, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url; a.download = `의정부쉼터_자립준비도_${getTodayStr()}.json`; a.click();
-        URL.revokeObjectURL(url);
-      });
-
-      document.getElementById("inputImportJson").addEventListener("change", async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        try {
-          const parsed = JSON.parse(await file.text());
-          const list = Array.isArray(parsed) ? parsed : parsed.records;
-          if (!Array.isArray(list)) { showToast("올바른 JSON 형식이 아닙니다.", "error"); return; }
-          for (const item of list.filter((x) => x && x.id && x.name)) {
-            await persistYouthRecord({ ...item, workspaceCode: normalizeWorkspaceCode(item.workspaceCode || workspaceCode) });
-          }
-          showToast(`${list.length}건 불러오기 완료`);
-        } catch (_) { showToast("파일 읽기 오류", "error"); }
-        finally { e.target.value = ""; }
-      });
-
-      document.getElementById("repoTableBody").addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-        const { action, id } = btn.dataset;
-        if (action === "edit") { selectedYouthId = id; document.getElementById("inputYouthSelect").value = id; switchTab("input"); loadYouthRoundIntoForm(); }
-        else if (action === "analyze") {
-          const y = youthRecords.find((r) => r.id === id);
-          document.getElementById("analysisYouthSelect").value = id;
-          if (y) { document.getElementById("analysisBaseRound").value = "pre"; document.getElementById("analysisCompareRound").value = getLatestPostRoundKey(y) || "pre"; }
-          switchTab("analysis");
-        } else if (action === "delete") openDeleteModal(id);
-      });
-    }
+      toast("링크 복사됨");
+    });
+    document.getElementById("btnApplyWorkspaceCode").addEventListener("click", () => { syncUrlWs(document.getElementById("workspaceCodeInput").value); refreshUI(); toast("방 연결됨"); });
+    document.getElementById("btnSaveSheetsWebhook").addEventListener("click", () => {
+      sheetsUrl = document.getElementById("sheetsWebhookInput").value.trim();
+      try { localStorage.setItem(SHEETS_KEY, sheetsUrl); } catch (_) {}
+      toast("시트 URL 저장됨");
+    });
+    document.getElementById("btnSyncAllToSheets").addEventListener("click", async () => {
+      await pushSheets("bulk_sync", { records });
+      toast("전체 전송 완료");
+    });
 
     window.addEventListener("DOMContentLoaded", () => {
-      try { const wsParam = new URLSearchParams(window.location.search).get("ws"); if (wsParam) workspaceCode = normalizeWorkspaceCode(wsParam); } catch (_) {}
-      document.getElementById("inputAssessDate").value = getTodayStr();
-      document.getElementById("quickEntryDate").value = getTodayStr();
-      const initialYears = collectAvailableYears([]);
-      populateYearFilterSelect("analysisYearFilter", initialYears, "all");
-      populateYearFilterSelect("groupYearFilter", initialYears, "all");
-      bindEvents();
-      loadYouthRoundIntoForm();
-      initSyncEngine();
+      const qsWs = new URLSearchParams(location.search).get("ws");
+      const savedWs = localStorage.getItem(WS_KEY);
+      sheetsUrl = localStorage.getItem(SHEETS_KEY) || "";
+      document.getElementById("sheetsWebhookInput").value = sheetsUrl;
+      document.getElementById("inputAssessDate").value = today();
+      document.getElementById("quickEntryDate").value = today();
+      syncUrlWs(qsWs || savedWs || DEFAULT_WORKSPACE);
+      renderScale("15_17");
+      initFirebase();
     });
   </script>
 </body>
